@@ -99,6 +99,17 @@ input.cx{width:110px;direction:ltr}
     <div class="chart" id="pchart" style="min-height:340px"></div>
   </section>
 
+  <section class="card" id="whales">
+    <h2>نهنگ‌ها و لانگ/شورت <span id="wh-sym" class="sub"></span></h2>
+    <div class="sub">داده‌ی زنده‌ی فیوچرز Binance (فقط همین صرافی). «نهنگ» یعنی ۲۰٪ حساب‌های با بیشترین مارجین. Binance تعداد حساب‌ها را منتشر نمی‌کند و فقط درصد می‌دهد.</div>
+    <div id="wh-summary" style="margin:8px 0;font-weight:600">در انتظار داده…</div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>گروه</th><th>لانگ / خرید</th><th>شورت / فروش</th><th>تغییر سهم لانگ / خرید در ۲۴ ساعت</th></tr></thead>
+      <tbody id="wh-body"></tbody>
+    </table></div>
+    <div id="wh-note" class="sub" style="margin-top:8px"></div>
+  </section>
+
   <section class="two">
     <div class="card">
       <h2>RSI روزانه (۱۴)</h2>
@@ -249,6 +260,99 @@ input.cx{width:110px;direction:ltr}
   </details>
 </div>
 
+<script id="whales-js">
+(function () {
+  const F = 'https://fapi.binance.com';
+  const CACHE = {};
+  let cur = '';
+  const el = (id) => document.getElementById(id);
+  const pct = (v) => (v == null || !isFinite(v) ? '—' : v.toFixed(1) + '٪');
+  const usd = (v) => (v == null || !isFinite(v) ? '—' : v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1e3) + 'K');
+  const chg = (v) => (v == null || !isFinite(v) ? '—' : (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '') + Math.abs(v).toFixed(1) + ' واحد');
+  const get = (path) => getJSON(F + path).then((v) => v, () => null);
+
+  async function fetchWhales(sym) {
+    const names = ['PEPE', 'SHIB', 'BONK', 'FLOKI'].includes(sym) ? ['1000' + sym + 'USDT'] : [sym + 'USDT'];
+    const s = names[0];
+    const q = (p, n) => get('/futures/data/' + p + '?symbol=' + s + '&period=1h&limit=' + n);
+    const [topPos, topAcc, all, taker, oi, trades] = await Promise.all([
+      q('topLongShortPositionRatio', 25), q('topLongShortAccountRatio', 25), q('globalLongShortAccountRatio', 25),
+      q('takerlongshortRatio', 48), q('openInterestHist', 25), get('/fapi/v1/aggTrades?symbol=' + s + '&limit=1000')
+    ]);
+    return { sym, pair: s, topPos, topAcc, all, taker, oi, trades };
+  }
+
+  /* long share now and its change over ~24h, in percentage points */
+  function share(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    const a = rows[rows.length - 1], L = +a.longAccount * 100;
+    const old = rows.length >= 25 ? +rows[rows.length - 25].longAccount * 100 : null;
+    return { L, S: +a.shortAccount * 100, d: old == null ? null : L - old };
+  }
+
+  function compute(D) {
+    const R = { top: share(D.topPos), acc: share(D.topAcc), all: share(D.all), taker: null, oi: null, big: null };
+    const price = D.trades && D.trades.length ? +D.trades[D.trades.length - 1].p : null;
+    if (Array.isArray(D.taker) && D.taker.length) {
+      const sum = (rows) => rows.reduce((o, r) => ({ b: o.b + +r.buyVol, s: o.s + +r.sellVol }), { b: 0, s: 0 });
+      const now = sum(D.taker.slice(-24)), prev = D.taker.length >= 48 ? sum(D.taker.slice(-48, -24)) : null;
+      const bp = now.b / (now.b + now.s) * 100;
+      R.taker = { L: bp, S: 100 - bp, d: prev ? bp - prev.b / (prev.b + prev.s) * 100 : null, buy: price ? now.b * price : null, sell: price ? now.s * price : null };
+    }
+    if (Array.isArray(D.oi) && D.oi.length) {
+      const a = D.oi[D.oi.length - 1], o = D.oi.length >= 25 ? D.oi[D.oi.length - 25] : null;
+      R.oi = { usd: +a.sumOpenInterestValue, coins: +a.sumOpenInterest, d: o ? (+a.sumOpenInterest / +o.sumOpenInterest - 1) * 100 : null };
+    }
+    if (Array.isArray(D.trades) && D.trades.length) {
+      const min = D.sym === 'BTC' || D.sym === 'ETH' ? 100000 : 50000, mult = 1;
+      const B = { min, buyN: 0, sellN: 0, buy: 0, sell: 0, mins: (D.trades[D.trades.length - 1].T - D.trades[0].T) / 60000 };
+      for (const t of D.trades) {
+        const v = +t.p * +t.q * mult;
+        if (v < min) continue;
+        if (t.m) { B.sellN++; B.sell += v; } else { B.buyN++; B.buy += v; } /* m: buyer is maker, so the taker sold */
+      }
+      R.big = B;
+    }
+    return R;
+  }
+
+  function paint(D) {
+    const R = compute(D), tb = el('wh-body');
+    el('wh-sym').textContent = '· ' + D.pair;
+    tb.replaceChildren();
+    const row = (name, long, short, d) => {
+      const tr = document.createElement('tr');
+      [name, long, short, d].forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i === 1) td.className = 'ok'; if (i === 2) td.className = 'bad'; tr.appendChild(td); });
+      tb.appendChild(tr);
+    };
+    if (R.top) row('نهنگ‌ها: حجم پوزیشن', pct(R.top.L), pct(R.top.S), chg(R.top.d));
+    if (R.acc) row('نهنگ‌ها: تعداد حساب', pct(R.acc.L), pct(R.acc.S), chg(R.acc.d));
+    if (R.all) row('همه‌ی معامله‌گرها: تعداد حساب', pct(R.all.L), pct(R.all.S), chg(R.all.d));
+    if (R.taker) row('خرید و فروش مارکت، ۲۴ ساعت', pct(R.taker.L) + (R.taker.buy ? ' (' + usd(R.taker.buy) + ')' : ''), pct(R.taker.S) + (R.taker.sell ? ' (' + usd(R.taker.sell) + ')' : ''), chg(R.taker.d));
+    if (R.big) row('معامله‌های بالای ' + usd(R.big.min) + ' (' + (R.big.mins < 1 ? 'کمتر از ۱' : Math.round(R.big.mins).toLocaleString('fa-IR')) + ' دقیقه‌ی اخیر)',
+      R.big.buyN + ' خرید (' + usd(R.big.buy) + ')', R.big.sellN + ' فروش (' + usd(R.big.sell) + ')', '—');
+    if (!tb.children.length) { el('wh-summary').textContent = 'داده‌ی فیوچرز برای ' + D.sym + ' دریافت نشد (ممکن است در Binance Futures نباشد).'; el('wh-note').textContent = ''; return; }
+    const parts = [];
+    if (R.top) {
+      parts.push('نهنگ‌ها بیشتر ' + (R.top.L >= 52 ? 'لانگ‌اند (' + pct(R.top.L) + ')' : R.top.L <= 48 ? 'شورت‌اند (' + pct(R.top.S) + ')' : 'متعادل‌اند'));
+      if (R.top.d != null && Math.abs(R.top.d) >= 1) parts.push('و در ۲۴ ساعت به سمت ' + (R.top.d > 0 ? 'لانگ' : 'شورت') + ' رفته‌اند');
+    }
+    if (R.taker) parts.push('؛ فشار بازار: ' + (R.taker.L >= 51 ? 'خرید بیشتر' : R.taker.L <= 49 ? 'فروش بیشتر' : 'تقریباً برابر'));
+    el('wh-summary').textContent = parts.join(' ').replace(' ؛', '؛') || '—';
+    el('wh-note').textContent = (R.oi ? 'قراردادهای باز: ' + usd(R.oi.usd) + (R.oi.d == null ? '' : ' (۲۴ ساعت ' + (R.oi.d >= 0 ? '+' : '−') + Math.abs(R.oi.d).toFixed(1) + '٪)') + '. هر قرارداد باز یک لانگ و یک شورت دارد، پس مقدار کل لانگ و شورت برابر است و تفاوت فقط در این است که چه کسی کدام طرف است. ' : '') +
+      'بعضی نهنگ‌ها شورت را برای پوشش خرید اسپات می‌گیرند؛ این داده سیگنال خرید یا فروش نیست.';
+  }
+
+  window.loadWhales = async function (sym) {
+    if (sym !== cur) { cur = sym; el('wh-sym').textContent = '· ' + sym; el('wh-summary').textContent = 'در حال دریافت…'; el('wh-body').replaceChildren(); el('wh-note').textContent = ''; }
+    try {
+      let c = CACHE[sym];
+      if (!c || Date.now() - c.t > 55000) { c = { t: Date.now(), D: await fetchWhales(sym) }; CACHE[sym] = c; }
+      if (cur === sym) paint(c.D);
+    } catch (e) { if (cur === sym) el('wh-summary').textContent = 'خطا در دریافت داده‌ی نهنگ‌ها'; }
+  };
+})();
+</script>
 <script>
 /* ===== MANUAL: values with no free API — edit these and save the file ===== */
 const MANUAL = {
@@ -451,6 +555,7 @@ function render(M) {
   const nt = $('coin-note'); nt.style.display = M.isBTC ? 'none' : 'block';
   nt.textContent = M.sym + ': دمای بازار در این حالت نسخه‌ی ساده است و فقط از شاخص‌های زنده حساب می‌شود (فاندینگ و لانگ/شورت اگر Binance Futures این نماد را داشته باشد، ترس و طمع کل بازار، RSI هفتگی، ضریب میانگین ۲۰۰ هفته‌ای اگر ۲۰۰ هفته داده باشد، و حجم). جریان ETF و شاخص‌های on-chain فقط برای BTC‌اند و آستانه‌های امتیازدهی روی BTC تنظیم شده‌اند، پس برای این ارز تقریبی‌اند. گزارش ثبت‌شده‌ی تیم هم فقط مربوط به BTC است؛ برای این ارز «خلاصه‌ی فنی خودکار» پایین‌تر ساخته می‌شود.';
   $('btc-report').style.display = M.isBTC ? '' : 'none';
+  if (window.loadWhales) window.loadWhales(M.sym);
   setText('k-price', f0(price)); setText('k-chg', (chg > 0 ? '+' : '') + f2(chg) + '٪', chg < 0 ? 'bad' : 'ok');
   setText('k-heat', f1(M.heat)); setText('k-heatl', heatLabel(M.heat), M.heat <= 45 ? 'ok' : M.heat > 70 ? 'bad' : 'warn');
   setText('k-rsi', f1(M.rs[n]), M.rs[n] < 30 ? 'ok' : M.rs[n] > 70 ? 'bad' : null); setText('k-rsiw', f1(M.rsiW)); setText('k-rsi4', f1(M.rsi4));
