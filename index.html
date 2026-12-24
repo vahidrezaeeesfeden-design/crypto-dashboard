@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد زنده‌ی ارزهای دیجیتال: تکنیکال، دمای بازار و بنیادی</title>
+<meta name="description" content="داشبورد زنده‌ی تکنیکال و دمای بازار بیت‌کوین و ارزهای اصلی با داده‌ی Binance؛ آموزشی و تجربی، نه توصیه‌ی مالی.">
+<meta property="og:title" content="داشبورد زنده‌ی ارزهای دیجیتال">
+<meta property="og:description" content="تکنیکال، دمای بازار، تحلیل بنیادی و هشدار سطح‌ها برای بیت‌کوین و ارزهای اصلی. آموزشی و تجربی، نه توصیه‌ی مالی.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--fg:#1f1f1d;--muted:#6b6b66;--line:#e4e3de;--ok:#1a8a5a;--bad:#c8402f;--warn:#c58a12;--grid:#eeede8;
+--c0:#2f6fdb;--c1:#e0892b;--c2:#8a5cd6;--c3:#7a7a74;--band:rgba(47,111,219,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b19;--panel:#242422;--fg:#ecebe6;--muted:#a3a29b;--line:#383834;--grid:#2e2e2b;--ok:#3cc488;--bad:#ff6b57;--warn:#e7b04a;--c3:#b5b4ad;--band:rgba(90,150,255,.14)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,"Vazirmatn","Segoe UI",sans-serif;line-height:1.7}
+.wrap{max-width:1200px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;font-weight:600}
+h2{font-size:16px;margin:0 0 8px;font-weight:600}
+.sub{color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button{font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--c0)}
+label.auto{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kl{font-size:12px;color:var(--muted)}
+.kv{font-size:26px;font-weight:600;margin-top:2px}
+.ks{font-size:12px;margin-top:4px;color:var(--muted)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.chart{position:relative;direction:ltr}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--muted);font-size:11px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px;margin-left:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;display:none;z-index:2}
+.hrow{display:grid;grid-template-columns:minmax(120px,1.4fr) 3fr 40px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
+.hbar{height:10px;background:var(--grid);border-radius:5px;overflow:hidden;direction:ltr}
+.hbar span{display:block;height:100%;border-radius:5px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;border:1px solid currentColor}
+.err{background:rgba(200,64,47,.08);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 14px;font-size:13px;display:none}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details p,details li{font-size:12.5px;color:var(--muted)}
+.lede{font-size:15px;margin:6px 0 0}
+select,input.cx{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+input.cx{width:110px;direction:ltr}
+.loading .grid,.loading section,.loading details{opacity:.45}
+.note{background:rgba(197,138,18,.08);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>داشبورد زنده‌ی <span id="coin-title">بیت‌کوین</span>: تکنیکال و دمای بازار</h1>
+      <div class="sub">آخرین به‌روزرسانی: <span id="updated" class="num">—</span> · منبع قیمت: <span id="src">—</span></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <label class="auto">ارز: <select id="coin" aria-label="انتخاب ارز"></select></label>
+      <input class="cx" id="custom" placeholder="مثلاً PEPE" style="display:none" maxlength="14" aria-label="نماد دلخواه">
+      <button id="customgo" style="display:none">نمایش</button>
+      <label class="auto"><input type="checkbox" id="auto"> به‌روزرسانی خودکار هر ۶۰ ثانیه</label>
+      <button id="refresh">↻ به‌روزرسانی</button>
+    </div>
+  </div>
+  <div class="note" id="public-disclaimer" style="margin-bottom:10px">این صفحه آموزشی و تجربی است و توصیه‌ی مالی یا سیگنال خرید و فروش نیست. موتور سیگنال V2 بکتست معتبر ندارد و کارمزد، لغزش و فاندینگ را فقط تقریبی حساب می‌کند. داده از Binance و چند منبع عمومی دیگر مستقیم در مرورگر خودت گرفته می‌شود؛ اگر Binance در شبکه‌ی تو بسته است، فیلترشکن لازم است. گزارش تیم تحلیل (پایین صفحه) یک عکس ثابت از تاریخ نوشته‌شده است و خودکار عوض نمی‌شود.</div>
+  <div class="err" id="err"></div>
+  <div class="note" id="coin-note" style="display:none"></div>
+
+  <p class="lede card" id="takeaway">در حال دریافت داده…</p>
+
+  <section class="grid">
+    <div class="card"><div class="kl">قیمت لحظه‌ای (دلار)</div><div class="kv num" id="k-price">—</div><div class="ks">تغییر نسبت به بسته شدن دیروز: <span id="k-chg" class="num">—</span></div></div>
+    <div class="card"><div class="kl">دمای بازار (۰ تا ۱۰۰)</div><div class="kv num" id="k-heat">—</div><div class="ks" id="k-heatl">—</div></div>
+    <div class="card"><div class="kl">RSI روزانه</div><div class="kv num" id="k-rsi">—</div><div class="ks">هفتگی <span id="k-rsiw" class="num">—</span> · ۴ ساعته <span id="k-rsi4" class="num">—</span></div></div>
+    <div class="card"><div class="kl">قدرت روند (ADX)</div><div class="kv num" id="k-adx">—</div><div class="ks">‎+DI <span id="k-dip" class="num">—</span> · ‎−DI <span id="k-dim" class="num">—</span></div></div>
+    <div class="card"><div class="kl">نوسان روزانه (ATR 14)</div><div class="kv num" id="k-atr">—</div><div class="ks">سوپرترند روزانه: <span id="k-st" class="num">—</span></div></div>
+    <div class="card"><div class="kl">MACD (هیستوگرام)</div><div class="kv num" id="k-macd">—</div><div class="ks" id="k-macdl">—</div></div>
+  </section>
+
+  <section class="card">
+    <div class="bar"><h2>قیمت، میانگین‌ها و باند بولینگر (<span id="tf-title">۱۸۰ روز اخیر</span>)</h2><div id="tf-btns" style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="تایم‌فریم نمودار"></div></div>
+    <div class="sub" id="tf-note" style="min-height:0"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--c0)"></i>قیمت بسته شدن</span>
+      <span><i class="sw" style="background:var(--c1)"></i>EMA20</span>
+      <span><i class="sw" style="background:var(--c2)"></i>EMA50</span>
+      <span><i class="sw" style="background:var(--c3)"></i>EMA200</span>
+      <span><i class="sw" style="background:var(--band);height:8px"></i>بولینگر (۲۰، ۲.۵)</span>
+      <span><i class="sw" style="background:var(--ok)"></i>حمایت</span>
+      <span><i class="sw" style="background:var(--bad)"></i>مقاومت</span>
+    </div>
+    <div class="chart" id="pchart" style="min-height:340px"></div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>RSI روزانه (۱۴)</h2>
+      <div class="sub">زیر ۳۰ اشباع فروش، بالای ۷۰ اشباع خرید.</div>
+      <div class="chart" id="rchart" style="min-height:160px"></div>
+    </div>
+    <div class="card">
+      <h2>واگرایی RSI در کف‌ها</h2>
+      <p id="div-text">—</p>
+      <p><b id="div-verdict">—</b></p>
+      <div class="sub">مقایسه‌ی کف امروز با پایین‌ترین کف ۱۰ تا ۶۰ روز قبل. واگرایی فقط با بسته شدن کندل روزانه تأیید می‌شود.</div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>اجزای دمای بازار</h2>
+      <div class="sub">۰ یعنی ترس شدید و ۱۰۰ یعنی طمع شدید. شاخص‌های «زنده» با هر به‌روزرسانی دوباره گرفته می‌شوند؛ بقیه دستی‌اند (پایین صفحه).</div>
+      <div id="heat-bars" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>سطوح کلیدی</h2>
+      <div class="tw"><table><thead><tr><th>سطح</th><th>قیمت</th><th>فاصله از قیمت</th><th>نوع</th></tr></thead><tbody id="levels"></tbody></table></div>
+    </div>
+  </section>
+
+
+  <section class="card" id="alerts">
+    <div class="bar"><h2>هشدار سطح‌ها و سیگنال</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="al-notify">فعال‌سازی اعلان مرورگر</button><label class="auto"><input type="checkbox" id="al-sound" checked> صدا</label></div></div>
+    <div class="sub" id="al-status">—</div>
+    <div class="grid" style="margin-top:10px">
+      <div><div class="kl">قیمت زنده (هر ۲۰ ثانیه)</div><div class="kv num" id="al-price">—</div></div>
+      <div><div class="kl">نزدیک‌ترین سطح بالا</div><b class="num" id="al-up">—</b></div>
+      <div><div class="kl">نزدیک‌ترین سطح پایین</div><b class="num" id="al-dn">—</b></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="kl">سطح دلخواه</span><input class="cx" id="al-new" type="number" step="any" placeholder="مثلاً 47500"><button id="al-add">افزودن</button></div>
+    <div class="tw"><table><thead><tr><th>سطح</th><th>قیمت</th><th>فاصله از قیمت</th><th>منبع</th><th></th></tr></thead><tbody id="al-levels"></tbody></table></div>
+    <div class="bar" style="margin-top:10px"><h2 style="font-size:14px">سابقه‌ی هشدارها</h2><button id="al-clear">پاک‌کردن</button></div>
+    <div class="tw"><table><tbody id="al-log"><tr><td>هنوز هشداری نیست.</td></tr></tbody></table></div>
+    <div class="sub" style="margin-top:8px">هشدار فقط وقتی کار می‌کند که این صفحه در Chrome یا Edge باز باشد. اگر تب در پس‌زمینه است، مرورگر ممکن است زمان‌بندی را کند کند. سطح‌های گزارش (فقط BTC) ثابت‌اند و با گزارش جدید عوض می‌شوند؛ سطح‌های دلخواه برای هر ارز جدا ذخیره می‌شوند.</div>
+  </section>
+
+  <section class="card" id="trade-v2">
+    <h2>موتور سیگنال نسخهٔ ۲ — Binance USDⓈ-M Futures</h2>
+    <div class="sub">BTC و ETH · سوئینگ روزانه · تایم‌فریم‌های روزانه/۴ساعته/۱ساعته/۱۵دقیقه · فقط کندل‌های بسته‌شده · تأیید و اجرای دستی</div>
+    <div class="note" style="margin-top:10px">سیگنال‌ها الگوریتمی و آزمایشی‌اند و هنوز بک‌تست معتبر ندارند. تا پیش از بک‌تست و بررسی دستی، از آن‌ها برای سفارش واقعی استفاده نکن. این صفحه به حساب Binance وصل نمی‌شود و هیچ سفارشی ثبت نمی‌کند.</div>
+    <div class="grid" style="margin-top:12px">
+      <div><div class="kl">موجودی مبنای حساب (USDT)</div><input class="cx" id="v2-equity" type="number" min="1" step="any" value="1000"></div>
+      <div><div class="kl">کارمزد هر سمت (٪)</div><input class="cx" id="v2-fee" type="number" min="0" step="0.005" value="0.05"><div class="ks">Taker معمول Binance</div></div>
+      <div><div class="kl">لغزش هر سمت (٪)</div><input class="cx" id="v2-slip" type="number" min="0" step="0.005" value="0.02"><div class="ks">تخمین؛ با تجربه‌ی خودت اصلاح کن</div></div>
+      <div><div class="kl">ریسک هر معامله</div><div class="kv num">۰٫۵٪</div><div class="ks">ثابت طبق تنظیم سیستم</div></div>
+      <div><div class="kl">حداکثر معاملهٔ روزانه</div><div class="kv">۱ معامله</div><div class="ks">برای BTC و ETH در مجموع</div></div>
+      <div><div class="kl">وضعیت سهمیهٔ امروز</div><div class="kv" id="v2-quota">—</div><div class="ks" id="v2-quota-note">—</div></div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="card" id="v2-BTC"><h2>BTCUSDT Perpetual</h2><div class="sub">در انتظار داده…</div></div>
+      <div class="card" id="v2-ETH"><h2>ETHUSDT Perpetual</h2><div class="sub">در انتظار داده…</div></div>
+    </div>
+    <div class="bar" style="margin-top:12px"><h2>دفتر ثبت سیگنال‌ها و معاملات</h2><button id="v2-clear">پاک‌کردن دفتر</button></div>
+    <div class="tw"><table><thead><tr><th>زمان</th><th>نماد</th><th>جهت/ستاپ</th><th>ورود</th><th>حدضرر</th><th>هدف</th><th>مقدار</th><th>وضعیت</th></tr></thead><tbody id="v2-journal"><tr><td colspan="8">هنوز موردی ثبت نشده است.</td></tr></tbody></table></div>
+    <div class="sub" style="margin-top:8px">اندازهٔ پوزیشن بر اساس فاصلهٔ ورود تا حدضرر و ریسک دلاری محاسبه می‌شود؛ اهرم، ریسک دلاری را افزایش نمی‌دهد اما مارجین لازم و خطر لیکوییدشدن به اهرم وابسته است. کارمزد و لغزش (ورودی‌های بالا) در مقدار لحاظ شده‌اند، یعنی ریسک ۰٫۵٪ شامل هزینه‌ی خروج در حدضرر هم هست و اگر R خالص تا هدف کمتر از ۱٫۵ شود سیگنال رد می‌شود. فاندینگ لحاظ نشده است.</div>
+  </section>
+
+  <section class="card" id="fund">
+    <h2>تحلیل بنیادی <span id="fund-sym" class="sub"></span></h2>
+    <div class="sub">داده از CoinGecko و DefiLlama (و برای BTC از mempool.space) گرفته می‌شود و هر ۱۰ دقیقه یک بار تازه می‌شود. در امتیاز دمای بازار وارد نمی‌شود. پرچم‌ها قاعده‌ی تجربی‌اند و بکتست نشده‌اند.</div>
+    <div class="sub" id="fund-src" style="margin-top:4px">—</div>
+    <div class="two" id="fund-grid" style="margin-top:10px"></div>
+    <h3 style="font-size:14px;margin:12px 0 4px">پرچم‌های بنیادی</h3>
+    <ul id="fund-flags"></ul>
+    <div class="sub" id="fund-miss"></div>
+  </section>
+
+  <section class="card">
+    <h2>MACD هیستوگرام (۱۲، ۲۶، ۹)</h2>
+    <div class="sub">میله‌های سبز مثبت و قرمز منفی‌اند؛ کوچک شدن قرمزها یعنی فشار نزولی کم می‌شود.</div>
+    <div class="chart" id="mchart" style="min-height:160px"></div>
+  </section>
+
+  <section class="card" id="chg-card">
+    <h2>تغییرات نسبت به گزارش قبلی</h2>
+    <div class="sub" id="chg-sub">—</div>
+    <div class="tw"><table><thead><tr><th>شاخص</th><th>گزارش قبلی</th><th>اکنون</th><th>تغییر</th></tr></thead><tbody id="chg-body"></tbody></table></div>
+  </section>
+
+  <section class="card" id="auto-report">
+    <h2>خلاصه‌ی فنی خودکار <span id="auto-sym" class="sub"></span></h2>
+    <div class="sub">با هر به‌روزرسانی از اعداد همین لحظه ساخته می‌شود؛ قاعده‌محور است، بکتست نشده و توصیه‌ی معامله نیست.</div>
+    <ul id="auto-list" style="margin-top:8px"></ul>
+  </section>
+
+  <section class="card" id="btc-report">
+    <h2>گزارش تیم تحلیل — ۲۰ دسامبر ۲۰۲۶ (فقط BTC)</h2>
+    <div class="sub">این بخش گزارش ثبت‌شده‌ی ۲۰ دسامبر (حدود ۱۸:۴۰ UTC، کندل روز هنوز باز) است و خودکار عوض نمی‌شود؛ اعداد بالای صفحه زنده‌اند. قیمت آن لحظه ≈ ۴۶٬۷۴۸ بود.</div>
+    <div class="two" style="margin-top:10px">
+      <div>
+        <h3 style="font-size:14px;margin:8px 0 4px">تکنیکال</h3>
+        <ul><li>آرایش میانگین‌ها هنوز نزولی است: EMA20 ≈ ۴۹٬۰۸۵، EMA50 ≈ ۵۷٬۴۸۴، EMA200 ≈ ۶۹٬۲۵۰؛ قیمت زیر هر سه است. سوپرترند نزولی (۵۳٬۲۴۴).</li>
+        <li>RSI روزانه ≈ ۳۷؛ از کف ۲۷.۲ (۱۶ دسامبر) بالا آمده ولی هنوز زیر ۴۰ است. این هنوز خروج از اشباع فروش است، نه تغییر روند.</li>
+        <li>هیستوگرام MACD نُه روز پیاپی مثبت و در حال رشد است (≈ +۷۲۲)، اما خط MACD هنوز ≈ ۳٬۹۸۳- و زیر صفر است؛ یعنی شتاب نزول کم شده، نه اینکه روند برگشته باشد.</li>
+        <li>ADX ≈ ۴۵ (از ۵۰.۵ پایین‌تر)؛ DI- ≈ ۳۰.۴ در برابر DI+ ≈ ۱۶.۰. فروشندگان هنوز غالب‌اند ولی فاصله از ≈ ۱۸ به ≈ ۱۴ رسیده.</li>
+        <li>ATR ≈ ۲٬۸۹۴ (حدود ۶.۲٪ قیمت)، کمتر از ۳٬۴۵۲ در ۱۲ دسامبر. بولینگر (۲۰، ۲.۵): پایین ≈ ۳۶٬۸۷۲، وسط ≈ ۴۷٬۹۶۴، بالا ≈ ۵۹٬۰۵۶؛ قیمت نزدیک خط وسط است.</li>
+        <li>حجم از ۱۶ دسامبر به بعد زیر میانگین ۲۰ روزه است (۰.۴ تا ۰.۸ برابر؛ ۱۹ دسامبر ≈ ۰.۴). بازگشت با حجم ضعیف انجام شده.</li></ul>
+        <h3 style="font-size:14px;margin:8px 0 4px">ساختار قیمت</h3>
+        <ul><li>۱۶ دسامبر کف جدید ≈ ۴۲٬۵۰۷ ثبت شد (پایین‌تر از کف‌های ۱۱ تا ۱۵ دسامبر)، ولی کف ۵ دسامبر (≈ ۴۰٬۸۳۳) نشکسته. از ۴۲٬۵۰۷ تا سقف ۱۹ دسامبر (۴۷٬۴۷۸) حدود ۱۲٪ بازگشت داشتیم؛ امروز دوباره زیر ۴۷٬۵۰۰ است.</li>
+        <li>عرضه‌ی نزدیک: ۴۸٬۷۴۵ (سقف ۱۳ دسامبر)، EMA20 ≈ ۴۹٬۰۸۵، عدد ۵۰٬۰۰۰ و قیمت تحقق‌یافته ≈ ۵۰٬۸۰۰. حمایت‌ها: ≈ ۴۵٬۹۰۰ (کف امروز)، ≈ ۴۴٬۰۰۰ (بسته‌شدن ۱۶ دسامبر)، ۴۲٬۵۰۷ و ۴۰٬۸۳۳. یک تحلیلگر (investinglive) ناحیه‌ی ۴۰٬۰۰۰ تا ۵۰٬۰۰۰ را رنج کلی می‌داند؛ این نظر منبع است، نه محاسبه‌ی همین فایل.</li></ul>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin:8px 0 4px">زنجیره، جریان پول و مشتقات</h3>
+        <ul><li>قیمت تحقق‌یافته (CryptoQuant) ۱۵ دسامبر ≈ ۵۰٬۷۹۴ (۸ دسامبر: ۵۱٬۵۷۱). اولین بسته‌شدن زیر آن ۴ دسامبر بود و ۱۵ دسامبر قیمت ۱۲.۸٪ زیر آن بسته شد. برآوردهای مبتنی بر Glassnode ۱۰ تا ۱۴ دسامبر بین ۵۱٬۳۱۰ و ۵۲٬۲۱۶ بود؛ تعریف هر ارائه‌دهنده فرق دارد.</li>
+        <li>قیمت تحقق‌یافته‌ی دارنده‌های بلندمدت ≈ ۴۷٬۶۰۰ (۴ دسامبر، قدیمی)؛ قیمت فعلی حدود ۱.۸٪ زیر آن است.</li>
+        <li>ماینرها از ۹ تا ۱۸ دسامبر روزانه فقط ≈ ۱۲۵ BTC به صرافی‌ها فرستادند (میانگین ژانویه تا نوامبر ≈ ۵۶۹). درآمد روزانه‌ی ماینرها ۱۱ دسامبر ≈ ۲۰ میلیون $ و کمترین در یک سال بود؛ ذخیره‌ی ماینرها ≈ ۱.۱۹ میلیون BTC. فشار فروش ماینرها فعلاً کم است.</li>
+        <li>Strategy: ۸۵۳٬۵۰۰ BTC با میانگین خرید ≈ ۷۵٬۳۹۲، یعنی حدود ۳۸٪ زیر قیمت خرید. ذخیره‌ی دلاری ≈ ۳.۶۸ میلیارد $ (حدود ۲.۲ سال سود سهام ممتاز). مسئول روابط سرمایه‌گذاران در یک پادکست (نه بیانیه‌ی رسمی) گفته STRC بین ۵ تا ۶ میلیارد $ بیش از نیاز منتشر شده است.</li>
+        <li>ETF آمریکا: ۱۸ دسامبر +۱۲.۶ میلیون $؛ سه جلسه ≈ ۳۵۸.۴- و پنج جلسه ≈ ۹۰۲.۴- میلیون (بیشترین خروج IBIT ≈ ۴۳۳.۲-). AUM ≈ ۶۳.۳ میلیارد $. CoinMarketCap جذب نقدی را «ضعیف‌شونده» می‌خواند. ۱۹ و ۲۰ دسامبر آخر هفته‌اند و جریانی ندارند.</li>
+        <li>ترس و طمع ۱۳ (alternative.me؛ ترس شدید) و ۸ (شاخص CoinMarketCap). فاندینگ Binance ≈ ۰.۰۰۰۵٪- (تقریباً صفر، کمی منفی)؛ نسبت لانگ/شورت حساب‌ها ≈ ۲.۲۵ (حدود ۶۹٪ لانگ).</li>
+        <li>OI کل مشتقات ≈ ۲۷۱.۴ میلیارد $: ۲۴ ساعت +۵.۵٪، هفت روز +۳.۷٪، ۳۰ روز −۱۵.۸٪. تسویه‌های BTC در ۲۴ ساعت ≈ ۱۱۶.۳ میلیون $ (لانگ ≈ ۷۷.۰، شورت ≈ ۳۹.۳). اهرم دوباره کمی بالا می‌رود ولی نسبت به یک ماه قبل هنوز پایین است.</li></ul>
+        <h3 style="font-size:14px;margin:8px 0 4px">رویداد و کلان</h3>
+        <ul><li>فدرال رزرو نرخ را ۲۵ bp به ۴.۰۰ تا ۴.۲۵٪ رسانده (دومین افزایش ۲۰۲۶). CoinMarketCap منحنی کوتاه‌مدت را «افزایش نرخ قیمت‌گذاری‌شده» می‌خواند (۲ ساله ≈ ۴.۸۱٪، ۱۰ ساله ≈ ۴.۹۹٪). رژیم کلان آن‌ها «باد مخالف/انقباضی» با امتیاز ۵۸ از ۱۰۰ است. NFCI ≈ ۰.۴۳۳- (شرایط مالی هنوز شل)، CPI ≈ ۳.۷۳٪ (هسته ≈ ۲.۹۳٪)، نقدینگی خالص هفتگی +۰.۲۵٪، استیبل‌کوین‌ها ≈ ۲۵۸.۸ میلیارد $. همبستگی ۳۰ روزه‌ی BTC با نزدک ≈ ۰.۴۵.</li>
+        <li>رمزنگاری و کوانتوم: ۱۹ دسامبر جیمز اوبیرن پیشنهاد Hashstone را رقیب Waystone مطرح کرد؛ هر دو آدرس bc1z دارند. پیش‌نویس‌های Waystone برای ژانویه انتظار می‌رود و هیچ‌کدام تاریخ فعال‌سازی ندارند. پیتر ویلوئه می‌گوید استفاده‌ی مجدد از آدرس «ریسک سیستمی» می‌سازد.</li>
+        <li>باگ Ledger (نسخه‌های قبل از ۲.۶.۰، حساب‌های Taproot): گزارش شده حدود ۲۲ کیف و ≈ ۱٬۲۰۰ BTC آسیب دیده. مشکل در پیاده‌سازی Ledger است، نه در خود بیت‌کوین. قیمت بازار پیش‌بینی برای «شکسته شدن رمزنگاری بیت‌کوین تا ۱ ژوئیه ۲۰۲۷» ≈ ۷.۵٪ است؛ این قیمت بازار است، نه احتمال تأییدشده. مقاله‌ی ۸۹۶ صفحه‌ای OpenAI درباره‌ی حدس BSD ضعف بیت‌کوین را نشان نمی‌دهد.</li>
+        <li>پیش‌رو: انقضای آپشن‌ها ۲۵ دسامبر.</li></ul>
+      </div>
+    </div>
+    <h3 style="font-size:14px;margin:12px 0 4px">سناریوها (تحلیل، نه توصیه معامله)</h3>
+    <ul><li><b>تثبیت در رنج:</b> بین ۴۲٬۵۰۷ و ۴۸٬۷۴۵. بی‌اعتبار: بسته‌شدن روزانه خارج از این بازه.</li>
+    <li><b>ادامه‌ی نزول:</b> بسته‌شدن روزانه زیر ۴۲٬۵۰۷ و تست کف ۴۰٬۸۳۳. بی‌اعتبار: دو بسته‌شدن پیاپی بالای ۴۸٬۷۴۵.</li>
+    <li><b>بازیابی کوتاه‌مدت:</b> دو بسته‌شدن پیاپی بالای ۴۸٬۷۴۵ و پس‌گرفتن EMA20 (≈ ۴۹٬۰۸۵)، بعد ۵۰٬۰۰۰ و قیمت تحقق‌یافته ≈ ۵۰٬۸۰۰. بی‌اعتبار: بسته‌شدن زیر ۴۵٬۰۰۰.</li>
+    <li><b>تغییر ساختار:</b> بسته‌شدن روزانه بالای ۵۳٬۲۴۴ (سوپرترند) و بعد EMA50 ≈ ۵۷٬۴۸۴. فعلاً دور است.</li></ul>
+    <div class="sub" style="margin-top:8px"><b>منتقد:</b> RSI، MACD و حجم روی کندل باز حساب شده‌اند و تا پایان روز عوض می‌شوند؛ حجم امروز ناقص است. تفاوت بین دو شاخص ترس و طمع (۱۳ و ۸) از روش محاسبه‌ی آن‌هاست. LTH-SOPR (۳۰ نوامبر) و قیمت دارنده‌های بلندمدت (۴ دسامبر) قدیمی‌اند و قیمت تحقق‌یافته بین ارائه‌دهنده‌ها فرق دارد. عدد ETF روز ۱۸ دسامبر تنها منبعش CoinMarketCap است. سخن مسئول Strategy بیانیه‌ی رسمی نیست. این گزارش پشتوانه‌ی بکتست ندارد.</div>
+    <div class="sub" style="margin-top:4px"><b>منبع‌ها:</b> Binance (کندل روزانه، فاندینگ، لانگ/شورت)، alternative.me، CoinMarketCap (نمای کلی بازار، ETF، مشتقات، اخبار)، CryptoQuant، Cointelegraph، Blockchain Reporter، Crypto Briefing، TradingView/The Block، Yahoo Finance، investinglive.</div>
+  </section>
+
+  <section class="card">
+    <h2>جزئیات مدل دمای بازار</h2>
+    <div class="tw"><table><thead><tr><th>شاخص</th><th>مقدار</th><th>زیرنمره</th><th>وزن</th><th>سهم</th><th>منبع</th></tr></thead><tbody id="heat-table"></tbody></table></div>
+  </section>
+
+  <details class="card">
+    <summary>درباره‌ی داده‌ها و تعریف شاخص‌ها</summary>
+    <ul>
+      <li>قیمت و همه‌ی اندیکاتورها هر بار از Binance (<span id="symlabel">BTC/USDT</span>) گرفته و در خود مرورگر حساب می‌شوند: EMA، بولینگر، RSI، MACD، ADX، ATR و سوپرترند.</li>
+      <li>از دمای بازار، این‌ها زنده‌اند: شاخص ترس و طمع (alternative.me)، نرخ فاندینگ و نسبت لانگ به شورت (Binance Futures، اگر در دسترس باشد)، RSI هفتگی، ضریب میانگین ۲۰۰ هفته‌ای، حجم معاملات، و LTH-MVRV و NUPL (که با قیمت زنده و هزینه‌ی پایه‌ی ثابت پایین حساب می‌شوند).</li>
+      <li>این‌ها API رایگان ندارند و دستی‌اند: جریان خالص ETF، LTH-SOPR، قیمت تحقق‌یافته و هزینه‌ی دارنده‌های بلندمدت. برای به‌روز کردنشان، بخش <code>MANUAL</code> در ابتدای اسکریپت این فایل را ویرایش کن.</li>
+      <li>اگر شاخصی در دسترس نباشد، وزنش بین بقیه پخش می‌شود.</li>
+      <li>برای ارزهای غیر از BTC، جریان ETF و شاخص‌های on-chain حذف می‌شوند و دمای بازار فقط از شاخص‌های زنده حساب می‌شود؛ آستانه‌های امتیازدهی روی BTC تنظیم شده‌اند، پس برای ارزهای دیگر تقریبی‌اند. نماد دلخواه باید در Binance با جفت USDT وجود داشته باشد.</li>
+      <li>بخش بنیادی: ارزش بازار، عرضه و FDV و رتبه از CoinGecko؛ TVL، کارمزد و درآمد شبکه از DefiLlama (فقط برای ارزهایی که شبکه‌ی خودشان را دارند)؛ هش‌ریت، دشواری و هاوینگ BTC از mempool.space. اگر یکی از منبع‌ها در مرورگر تو بسته یا محدود (rate limit) باشد، فقط همان کارت خالی می‌ماند. آنلاک توکن‌ها، فعالیت توسعه‌دهندگان و متغیرهای کلان (نرخ بهره، دلار) منبع رایگان قابل‌اعتماد ندارند و در این بخش نیستند.</li>
+      <li>این داشبورد توصیه‌ی مالی نیست.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+/* ===== MANUAL: values with no free API — edit these and save the file ===== */
+const MANUAL = {
+  asOf: '2026-12-18',      // ETF flow date (CoinMarketCap; Dec 19-20 are a weekend with no US ETF flows). LTH-SOPR is the Nov 30 value (Axel Adler, stale); realized price is the Dec 15 value and LTH cost basis the Dec 4 value (CryptoQuant).
+  etfFlowM: 12.6,          // US spot BTC ETF daily net flow, $M, Dec 18 (3-session -358.4M, 5-session -902.4M)
+  lthSopr: 0.86,           // Long-term holder SOPR, Nov 30 (stale; no newer comparable value found)
+  realizedPrice: 50794,    // Realized price, $ (CryptoQuant, Dec 15; Glassnode-based estimates were 51,310-52,216 on Dec 10-14)
+  lthCostBasis: 47600,     // Long-term holder realized price, $ (CryptoQuant, Dec 4; stale)
+  // Date of each manual value (YYYY-MM-DD). When you update a number, update its date too: weight in the heat model fades as it ages.
+  dates: { etfFlowM: '2026-12-18', lthSopr: '2026-11-30', realizedPrice: '2026-12-15', lthCostBasis: '2026-12-04' },
+  extraLevels: [           // static levels shown on chart/table
+    { name: 'قیمت تحقق‌یافته', price: 50794, kind: 'resistance' },
+    { name: 'هزینه‌ی دارنده‌های بلندمدت', price: 47600, kind: 'resistance' },
+    { name: 'عدد رُند', price: 50000, kind: 'resistance' }
+  ]
+};
+</script>
+
+<script id="indicators">
+/* ===== Indicator math (matches pandas-ta defaults) ===== */
+const IND = (() => {
+  const nan = NaN;
+  function sma(a, n) { const o = Array(a.length).fill(nan); let s = 0; for (let i = 0; i < a.length; i++) { s += a[i]; if (i >= n) s -= a[i - n]; if (i >= n - 1) o[i] = s / n; } return o; }
+  function ema(a, n) { const o = Array(a.length).fill(nan); if (a.length < n) return o; let s = 0; for (let i = 0; i < n; i++) s += a[i]; o[n - 1] = s / n; const k = 2 / (n + 1); for (let i = n; i < a.length; i++) o[i] = a[i] * k + o[i - 1] * (1 - k); return o; }
+  function rma(a, n) { // Wilder smoothing, seeded with SMA of first n valid values
+    const o = Array(a.length).fill(nan); let start = a.findIndex((v) => !isNaN(v)); if (start < 0 || a.length - start < n) return o;
+    let s = 0; for (let i = start; i < start + n; i++) s += a[i]; o[start + n - 1] = s / n;
+    for (let i = start + n; i < a.length; i++) o[i] = (o[i - 1] * (n - 1) + a[i]) / n; return o; }
+  function rsi(c, n = 14) {
+    const up = [nan], dn = [nan];
+    for (let i = 1; i < c.length; i++) { const d = c[i] - c[i - 1]; up.push(Math.max(d, 0)); dn.push(Math.max(-d, 0)); }
+    const au = rma(up, n), ad = rma(dn, n);
+    return au.map((u, i) => (isNaN(u) ? nan : ad[i] === 0 ? 100 : 100 - 100 / (1 + u / ad[i])));
+  }
+  function macd(c, f = 12, s = 26, sig = 9) {
+    const ef = ema(c, f), es = ema(c, s); const line = c.map((_, i) => ef[i] - es[i]);
+    const st = line.findIndex((v) => !isNaN(v)); const sg = Array(c.length).fill(nan);
+    const part = ema(line.slice(st), sig); part.forEach((v, i) => (sg[st + i] = v));
+    return { line, signal: sg, hist: line.map((v, i) => v - sg[i]) };
+  }
+  function bbands(c, n = 20, k = 2.5) {
+    const mid = sma(c, n), lo = Array(c.length).fill(nan), hi = Array(c.length).fill(nan);
+    for (let i = n - 1; i < c.length; i++) { let v = 0; for (let j = i - n + 1; j <= i; j++) v += (c[j] - mid[i]) ** 2; const sd = Math.sqrt(v / (n - 1)); lo[i] = mid[i] - k * sd; hi[i] = mid[i] + k * sd; }
+    return { lo, mid, hi };
+  }
+  function trueRange(h, l, c) { return h.map((_, i) => (i === 0 ? h[i] - l[i] : Math.max(h[i] - l[i], Math.abs(h[i] - c[i - 1]), Math.abs(l[i] - c[i - 1])))); }
+  function atr(h, l, c, n = 14) { return rma(trueRange(h, l, c), n); }
+  function adx(h, l, c, n = 14) {
+    const pdm = [nan], mdm = [nan];
+    for (let i = 1; i < h.length; i++) { const u = h[i] - h[i - 1], d = l[i - 1] - l[i]; pdm.push(u > d && u > 0 ? u : 0); mdm.push(d > u && d > 0 ? d : 0); }
+    const a = atr(h, l, c, n), sp = rma(pdm, n), sm = rma(mdm, n);
+    const dip = sp.map((v, i) => 100 * v / a[i]), dim = sm.map((v, i) => 100 * v / a[i]);
+    const dx = dip.map((p, i) => 100 * Math.abs(p - dim[i]) / (p + dim[i]));
+    return { adx: rma(dx, n), dip, dim };
+  }
+  function supertrend(h, l, c, n = 10, m = 3) {
+    const a = atr(h, l, c, n), up = [], lo = [], dir = Array(c.length).fill(1), line = Array(c.length).fill(nan);
+    for (let i = 0; i < c.length; i++) { const hl2 = (h[i] + l[i]) / 2; up[i] = hl2 + m * a[i]; lo[i] = hl2 - m * a[i]; }
+    for (let i = 1; i < c.length; i++) {
+      if (isNaN(a[i])) continue;
+      if (c[i] > up[i - 1]) dir[i] = 1; else if (c[i] < lo[i - 1]) dir[i] = -1;
+      else { dir[i] = dir[i - 1]; if (dir[i] > 0 && lo[i] < lo[i - 1]) lo[i] = lo[i - 1]; if (dir[i] < 0 && up[i] > up[i - 1]) up[i] = up[i - 1]; }
+      line[i] = dir[i] > 0 ? lo[i] : up[i];
+    }
+    return { line, dir };
+  }
+  return { sma, ema, rma, rsi, macd, bbands, atr, adx, supertrend };
+})();
+if (typeof module !== 'undefined') module.exports = IND;
+</script>
+
+<script>
+/* ===== Coins ===== */
+const COINS = [['BTC','بیت‌کوین'],['ETH','اتریوم'],['BNB','بایننس‌کوین'],['SOL','سولانا'],['XRP','ریپل'],['DOGE','دوج‌کوین'],['ADA','کاردانو'],['TRX','ترون'],['AVAX','آوالانچ'],['LINK','چین‌لینک'],['TON','تون‌کوین'],['DOT','پولکادات'],['LTC','لایت‌کوین'],['BCH','بیت‌کوین‌کش'],['SUI','سویی'],['NEAR','نیر']];
+const coinName = (s) => (COINS.find((c) => c[0] === s) || [s, s])[1];
+/* ===== Data fetching ===== */
+const KLINE_HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com'];
+async function getJSON(url, ms = 12000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function klines(sym, interval, limit) {
+  let lastErr;
+  for (const h of KLINE_HOSTS) {
+    try { const d = await getJSON(`${h}/api/v3/klines?symbol=${sym}USDT&interval=${interval}&limit=${limit}`); return { host: h, rows: d.map((k) => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] })) }; }
+    catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+const opt = (p) => p.then((v) => v, () => null);
+async function fetchAll(sym) {
+  const [d1, h4, w1, fng, prem, ls] = await Promise.all([
+    klines(sym, '1d', 1000), opt(klines(sym, '4h', 200)), opt(klines(sym, '1w', 210)),
+    opt(getJSON('https://api.alternative.me/fng/?limit=1')),
+    opt(getJSON('https://fapi.binance.com/fapi/v1/premiumIndex?symbol=' + sym + 'USDT')),
+    opt(getJSON('https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=' + sym + 'USDT&period=1h&limit=1'))
+  ]);
+  return { d1, h4, w1, fng, prem, ls };
+}
+
+/* ===== Helpers ===== */
+const $ = (id) => document.getElementById(id);
+const fp = (v) => { if (v == null || isNaN(v)) return '—'; const a = Math.abs(v);
+  const d = a === 0 ? 0 : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 4 : Math.min(10, 2 - Math.floor(Math.log10(a)));
+  return v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d }); };
+const f0 = fp;
+const f1 = (v) => (v == null || isNaN(v) ? '—' : v.toFixed(1));
+const f2 = (v) => (v == null || isNaN(v) ? '—' : v.toFixed(2));
+const last = (a) => a[a.length - 1];
+const dstr = (t) => new Date(t).toISOString().slice(0, 10);
+function setText(id, txt, cls) { const el = $(id); el.textContent = txt; el.classList.remove('ok', 'bad', 'warn'); if (cls) el.classList.add(cls); }
+function lin(x, pts) { if (x <= pts[0][0]) return pts[0][1]; if (x >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+  for (let i = 0; i < pts.length - 1; i++) { const [a, sa] = pts[i], [b, sb] = pts[i + 1]; if (x >= a && x <= b) return sa + (x - a) / (b - a) * (sb - sa); } }
+function heatLabel(v) { if (v == null) return '—'; if (v <= 15) return 'ترس شدید'; if (v <= 30) return 'ترس'; if (v <= 45) return 'ترس متوسط'; if (v <= 55) return 'خنثی'; if (v <= 70) return 'طمع متوسط'; if (v <= 85) return 'طمع'; return 'طمع شدید'; }
+
+/* ===== Compute ===== */
+// Staleness: [days at full weight, days at floor weight, floor factor]. ETF flow is a daily number, so it ages fast.
+const MANUAL_KIND = { etfFlowM: [2, 10, 0.25], lthSopr: [7, 30, 0.4], realizedPrice: [7, 30, 0.4], lthCostBasis: [7, 30, 0.4] };
+function manualAge(key) { const d = MANUAL.dates && MANUAL.dates[key]; if (!d) return null; const t = Date.parse(d + 'T00:00:00Z'); return isNaN(t) ? null : Math.max(0, Math.floor((Date.now() - t) / 864e5)); }
+function manualFactor(key) { const a = manualAge(key); if (a == null) return 1; const [fresh, old, floor] = MANUAL_KIND[key] || [7, 30, 0.4]; if (a <= fresh) return 1; if (a >= old) return floor; return 1 - (1 - floor) * (a - fresh) / (old - fresh); }
+function compute(D, sym) {
+  const isBTC = sym === 'BTC';
+  if (D.d1.rows.length < 60) throw new Error('کندل روزانه‌ی کافی نیست؛ این نماد خیلی جدید است');
+  const r = D.d1.rows, c = r.map((x) => x.c), h = r.map((x) => x.h), l = r.map((x) => x.l), v = r.map((x) => x.v);
+  const e20 = IND.ema(c, 20), e50 = IND.ema(c, 50), e200 = IND.ema(c, 200), bb = IND.bbands(c, 20, 2.5), rs = IND.rsi(c, 14);
+  const mc = IND.macd(c), ax = IND.adx(h, l, c, 14), at = IND.atr(h, l, c, 14), st = IND.supertrend(h, l, c, 10, 3);
+  const n = c.length - 1, price = c[n];
+  // weekly from 1w klines (fallback: none)
+  let rsiW = NaN, wma200 = NaN;
+  if (D.w1) { const wc = D.w1.rows.map((x) => x.c); rsiW = last(IND.rsi(wc, 14)); const s = IND.sma(wc, 200); wma200 = last(s); if (isNaN(wma200)) wma200 = s[s.length - 2]; }
+  let rsi4 = NaN; if (D.h4) rsi4 = last(IND.rsi(D.h4.rows.map((x) => x.c), 14));
+  // divergence: today's low vs lowest low 10..60 days back
+  let div = null;
+  { let j = -1; for (let i = n - 60; i <= n - 10; i++) if (i > 0 && (j < 0 || l[i] < l[j])) j = i;
+    if (j >= 0) { const todayLow = D.h4 ? Math.min(l[n], ...D.h4.rows.filter((x) => x.t >= r[n].t).map((x) => x.l)) : l[n];
+      const rj = Math.min(rs[j], rs[j - 1] ?? Infinity, rs[j + 1] ?? Infinity);
+      div = { prevLow: l[j], prevDate: dstr(r[j].t), prevRsi: rj, todayLow, todayRsi: rs[n], lowerLow: todayLow < l[j], higherRsi: rs[n] > rj }; } }
+  const vol30 = v.slice(n - 30, n).reduce((a, b) => a + b, 0) / 30;
+  // heat model
+  const fng = D.fng && D.fng.data ? +D.fng.data[0].value : null;
+  const funding = D.prem && D.prem.lastFundingRate != null ? +D.prem.lastFundingRate * 100 : null;
+  const lsr = D.ls && D.ls[0] ? +D.ls[0].longShortRatio : null;
+  const mvrv = price / MANUAL.realizedPrice;
+  const H = [
+    ['جریان خالص ETF (میلیون $)', MANUAL.etfFlowM, [[-500, 0], [0, 50], [1000, 100]], 12, 'دستی · ' + MANUAL.dates.etfFlowM, 1, true, 'etfFlowM'],
+    ['نرخ فاندینگ (٪ در ۸ ساعت)', funding, [[-0.05, 0], [0.01, 50], [0.10, 100]], 8, 'زنده · Binance Futures', 4],
+    ['ترس و طمع (کل بازار)', fng, [[0, 0], [100, 100]], 7, 'زنده · alternative.me', 0],
+    ['نسبت لانگ به شورت', lsr, [[0.8, 0], [1.0, 40], [1.5, 70], [2.0, 100]], 5, 'زنده · Binance Futures', 2],
+    ['LTH-MVRV', price / MANUAL.lthCostBasis, [[0.5, 0], [1.0, 20], [3.5, 100]], 12, 'قیمت زنده ÷ هزینه‌ی LTH دستی · ' + MANUAL.dates.lthCostBasis, 3, true, 'lthCostBasis'],
+    ['NUPL', 1 - 1 / mvrv, [[-0.2, 0], [0.25, 50], [0.75, 100]], 11, 'قیمت زنده و قیمت تحقق‌یافته‌ی دستی · ' + MANUAL.dates.realizedPrice, 3, true, 'realizedPrice'],
+    ['LTH-SOPR', MANUAL.lthSopr, [[0.5, 0], [1.0, 25], [5.0, 100]], 9, 'دستی · ' + MANUAL.dates.lthSopr, 2, true, 'lthSopr'],
+    ['ضریب میانگین ۲۰۰ هفته‌ای', isNaN(wma200) ? null : price / wma200, [[0.5, 0], [1.0, 17], [3.5, 100]], 6, 'زنده · Binance', 3],
+    ['RSI هفتگی', isNaN(rsiW) ? null : rsiW, [[20, 0], [50, 50], [80, 100]], 5, 'زنده · Binance', 1],
+    ['حجم نسبت به میانگین ۳۰ روز (٪)', (v[n - 1] / vol30 - 1) * 100, [[-50, 20], [0, 45], [200, 100]], 4, 'زنده · کندل کامل دیروز', 1]
+  ].filter((x) => isBTC || !x[6]).map(([name, val, pts, w, src, dp, , mk]) => { const s = val == null || isNaN(val) ? null : lin(val, pts); const f = mk ? manualFactor(mk) : 1, we = w * f; return { name, val, dp, s, w, we, f, age: mk ? manualAge(mk) : null, c: s == null ? null : s * we / 100, src }; });
+  const have = H.filter((x) => x.s != null), heat = have.length ? have.reduce((a, b) => a + b.c, 0) / have.reduce((a, b) => a + b.we, 0) * 100 : null;
+  const autoLv = []; if (!isBTC) {
+    const lows = (a) => Math.min(...a.map((x) => x.l)), highs = (a) => Math.max(...a.map((x) => x.h));
+    const w90 = r.slice(Math.max(0, n - 90), n), w365 = r.slice(Math.max(0, n - 365), n);
+    [['سقف ۹۰ روزه', highs(w90)], ['کف ۹۰ روزه', lows(w90)], ['سقف ۳۶۵ روزه', highs(w365)], ['کف ۳۶۵ روزه', lows(w365)]].forEach(([name, price]) => {
+      if (!autoLv.some((x) => Math.abs(x.price / price - 1) < 0.003)) autoLv.push({ name, price }); });
+  }
+  const levels = [
+    { name: 'میانگین ۲۰۰ هفته‌ای', price: wma200 },
+    { name: 'سوپرترند روزانه', price: st.line[n] },
+    { name: 'EMA50 روزانه', price: e50[n] },
+    { name: 'EMA20 روزانه', price: e20[n] },
+    { name: 'باند پایین بولینگر', price: bb.lo[n] },
+    ...(div ? [{ name: 'کف قبلی (' + div.prevDate + ')', price: div.prevLow }] : []),
+    ...(isBTC ? MANUAL.extraLevels : autoLv)
+  ].filter((x) => x.price && !isNaN(x.price)).map((x) => ({ ...x, kind: x.price > price ? 'resistance' : 'support' })).sort((a, b) => b.price - a.price);
+  return { sym, isBTC, volRel: (v[n - 1] / vol30 - 1) * 100, r, c, e20, e50, e200, bb, rs, mc, ax, at, st, n, price, prev: c[n - 1], rsiW, rsi4, div, H, heat, levels, fng, funding, lsr, host: D.d1.host };
+}
+
+/* ===== Previous report snapshot: when you write a new report, copy the old report's numbers here first ===== */
+const PREV_REPORT = { label: '۱۲ دسامبر', price: 48185, rsi: 33.6, adx: 50.5, dip: 15.1, dim: 33.4, atr: 3452, e20: 53143, e50: 61921, st: 56202, macdHist: 91, fng: 7, funding: -0.0009, lsr: 2.2, etfFlowM: -197.2, realizedPrice: 51571 };
+function renderChanges(M) {
+  const card = $('chg-card'); if (!card) return; card.style.display = M.isBTC ? '' : 'none'; if (!M.isBTC) return;
+  const n = M.n, P = PREV_REPORT;
+  $('chg-sub').textContent = 'مقایسه‌ی مقدار زنده‌ی اکنون با اعداد گزارش ' + P.label + ' (ثبت‌شده در فایل). RSI و MACD گزارش قبلی روی کندل باز حساب شده بود.';
+  const rows = [['قیمت', P.price, M.price, 0, 1], ['RSI روزانه', P.rsi, M.rs[n], 1], ['ADX', P.adx, M.ax.adx[n], 1], ['+DI', P.dip, M.ax.dip[n], 1], ['−DI', P.dim, M.ax.dim[n], 1],
+    ['ATR روزانه', P.atr, M.at[n], 0, 1], ['EMA20', P.e20, M.e20[n], 0, 1], ['EMA50', P.e50, M.e50[n], 0, 1], ['سوپرترند', P.st, M.st.line[n], 0, 1], ['MACD هیستوگرام', P.macdHist, M.mc.hist[n], 0],
+    ['ترس و طمع', P.fng, M.fng, 0], ['فاندینگ (٪ در ۸ ساعت)', P.funding, M.funding, 4], ['نسبت لانگ/شورت', P.lsr, M.lsr, 2],
+    ['جریان خالص ETF (میلیون $)', P.etfFlowM, MANUAL.etfFlowM, 1], ['قیمت تحقق‌یافته', P.realizedPrice, MANUAL.realizedPrice, 0, 1]];
+  const fm = (x, dp) => Number(x).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const tb = $('chg-body'); tb.replaceChildren();
+  rows.forEach(([name, a, b, dp, pct]) => { const ok = b != null && !isNaN(b), d = ok ? b - a : null;
+    const chg = d == null ? '—' : (d > 0 ? '▲ +' : d < 0 ? '▼ ' : '') + fm(d, dp) + (pct && a ? ' (' + (d > 0 ? '+' : '') + (d / a * 100).toFixed(1) + '٪)' : '');
+    const tr = document.createElement('tr'); [name, fm(a, dp), ok ? fm(b, dp) : '—', chg].forEach((t, i) => { const td = document.createElement('td'); if (i) td.className = 'num'; td.textContent = t; tr.appendChild(td); }); tb.appendChild(tr); });
+}
+
+/* ===== Render ===== */
+function render(M) {
+  const { n, price, prev } = M, chg = (price / prev - 1) * 100, dir = M.st.dir[n];
+  const cn = coinName(M.sym);
+  $('coin-title').textContent = cn; document.title = 'داشبورد زنده‌ی ' + cn + (cn === M.sym ? '' : ' (' + M.sym + ')');
+  $('symlabel').textContent = M.sym + '/USDT'; $('auto-sym').textContent = '· ' + M.sym;
+  document.body.classList.remove('loading');
+  const nt = $('coin-note'); nt.style.display = M.isBTC ? 'none' : 'block';
+  nt.textContent = M.sym + ': دمای بازار در این حالت نسخه‌ی ساده است و فقط از شاخص‌های زنده حساب می‌شود (فاندینگ و لانگ/شورت اگر Binance Futures این نماد را داشته باشد، ترس و طمع کل بازار، RSI هفتگی، ضریب میانگین ۲۰۰ هفته‌ای اگر ۲۰۰ هفته داده باشد، و حجم). جریان ETF و شاخص‌های on-chain فقط برای BTC‌اند و آستانه‌های امتیازدهی روی BTC تنظیم شده‌اند، پس برای این ارز تقریبی‌اند. گزارش ثبت‌شده‌ی تیم هم فقط مربوط به BTC است؛ برای این ارز «خلاصه‌ی فنی خودکار» پایین‌تر ساخته می‌شود.';
+  $('btc-report').style.display = M.isBTC ? '' : 'none';
+  setText('k-price', f0(price)); setText('k-chg', (chg > 0 ? '+' : '') + f2(chg) + '٪', chg < 0 ? 'bad' : 'ok');
+  setText('k-heat', f1(M.heat)); setText('k-heatl', heatLabel(M.heat), M.heat <= 45 ? 'ok' : M.heat > 70 ? 'bad' : 'warn');
+  setText('k-rsi', f1(M.rs[n]), M.rs[n] < 30 ? 'ok' : M.rs[n] > 70 ? 'bad' : null); setText('k-rsiw', f1(M.rsiW)); setText('k-rsi4', f1(M.rsi4));
+  setText('k-adx', f1(M.ax.adx[n])); setText('k-dip', f1(M.ax.dip[n])); setText('k-dim', f1(M.ax.dim[n]));
+  setText('k-atr', f0(M.at[n])); setText('k-st', f0(M.st.line[n]), dir < 0 ? 'bad' : 'ok');
+  const hNow = M.mc.hist[n], hPrev = M.mc.hist[n - 1];
+  setText('k-macd', f0(hNow), hNow < 0 ? 'bad' : 'ok'); setText('k-macdl', Math.abs(hNow) < Math.abs(hPrev) ? 'در حال کوچک شدن' : 'در حال بزرگ شدن');
+  const trend = dir < 0 ? 'نزولی' : 'صعودی';
+  const strength = M.ax.adx[n] >= 25 ? 'قوی' : 'ضعیف';
+  const zone = M.rs[n] < 30 ? 'در اشباع فروش' : M.rs[n] > 70 ? 'در اشباع خرید' : 'در محدوده‌ی عادی';
+  $('takeaway').textContent = `${cn} روی ${f0(price)} دلار است (${chg > 0 ? '+' : ''}${f2(chg)}٪ نسبت به بسته شدن دیروز). روند روزانه ${trend} و ${strength} است (ADX ${f1(M.ax.adx[n])})، RSI روزانه ${f1(M.rs[n])} و ${zone} است، و دمای بازار${M.isBTC ? '' : ' (نسخه‌ی ساده)'} ${f1(M.heat)} یعنی «${heatLabel(M.heat)}».`;
+  // divergence
+  if (M.div) { const d = M.div;
+    $('div-text').textContent = `کف قبلی ${f0(d.prevLow)} (${d.prevDate}) با RSI ${f1(d.prevRsi)}؛ کف امروز ${f0(d.todayLow)} با RSI ${f1(d.todayRsi)}.`;
+    const bull = d.lowerLow && d.higherRsi;
+    setText('div-verdict', bull ? 'قیمت کف پایین‌تری ساخته ولی RSI کف بالاتری دارد: احتمال واگرایی مثبت.' : d.lowerLow ? 'قیمت و RSI هر دو کف پایین‌تر ساخته‌اند: واگرایی دیده نمی‌شود.' : 'قیمت هنوز کف قبلی را نشکسته است.', bull ? 'ok' : null); }
+  // heat bars + table
+  const hb = $('heat-bars'); hb.replaceChildren(); const ht = $('heat-table'); ht.replaceChildren();
+  M.H.forEach((x) => {
+    const row = document.createElement('div'); row.className = 'hrow';
+    const a = document.createElement('span'); a.textContent = x.name;
+    const bar = document.createElement('div'); bar.className = 'hbar'; const fill = document.createElement('span');
+    if (x.s != null) { fill.style.width = x.s + '%'; fill.style.background = x.s <= 30 ? 'var(--ok)' : x.s >= 70 ? 'var(--bad)' : 'var(--warn)'; }
+    bar.appendChild(fill); const b = document.createElement('span'); b.className = 'num'; b.textContent = x.s == null ? '—' : Math.round(x.s);
+    row.append(a, bar, b); hb.appendChild(row);
+    const tr = document.createElement('tr');
+    [x.name, x.val == null || isNaN(x.val) ? 'در دسترس نیست' : x.val.toFixed(x.dp), x.s == null ? '—' : f1(x.s), x.f < 1 ? f1(x.we) + ' (از ' + x.w + ')' : x.w, x.c == null ? '—' : f2(x.c), x.f < 1 ? x.src + ' · ' + x.age + ' روز پیش؛ وزن کم شده' : x.src].forEach((t, i) => { const td = document.createElement('td'); if (i > 0 && i < 5) td.className = 'num'; td.textContent = t; tr.appendChild(td); });
+    ht.appendChild(tr);
+  });
+  { const stale = M.H.filter((x) => x.f < 1); let sn = $('stale-note');
+    if (!sn) { sn = document.createElement('div'); sn.id = 'stale-note'; sn.className = 'note'; sn.style.marginTop = '10px'; hb.parentNode.insertBefore(sn, hb); }
+    sn.style.display = stale.length ? 'block' : 'none';
+    sn.textContent = stale.length ? stale.length + ' شاخص دستی کهنه‌اند و وزنشان در دمای بازار کم شده: ' + stale.map((x) => x.name + ' (' + x.age + ' روز)').join('، ') + '. با به‌روزرسانی عدد و تاریخ در MANUAL وزن کامل برمی‌گردد.' : ''; }
+  // levels
+  const lv = $('levels'); lv.replaceChildren();
+  M.levels.forEach((x) => { const tr = document.createElement('tr');
+    const dist = (x.price / price - 1) * 100;
+    [[x.name], [f0(x.price), 'num'], [(dist > 0 ? '+' : '') + f1(dist) + '٪', 'num'], [x.kind === 'support' ? 'حمایت' : 'مقاومت', x.kind === 'support' ? 'ok' : 'bad']].forEach(([t, cl]) => { const td = document.createElement('td'); td.textContent = t; if (cl) td.className = cl; tr.appendChild(td); });
+    lv.appendChild(tr); });
+  autoSummary(M); renderChanges(M);
+  refreshChart(); drawRSI(M); drawMACD(M);
+  $('updated').textContent = new Date().toLocaleString('fa-IR');
+  $('src').textContent = 'Binance (' + M.host.replace('https://', '') + ')';
+}
+
+/* ===== Charts (plain SVG) ===== */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function niceTicks(lo, hi, count) { const step0 = (hi - lo) / count, p = Math.pow(10, Math.floor(Math.log10(step0))), m = step0 / p; const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) t.push(v); return t; }
+function pathFrom(pts) { let d = '', pen = false; pts.forEach(([x, y]) => { if (isNaN(y)) { pen = false; return; } d += (pen ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); pen = true; }); return d; }
+function setupTip(box, svg, xs, W, m, H, fmt) {
+  const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+  const guide = el('line', { y1: m.t, y2: H - m.b, stroke: 'var(--muted)', 'stroke-dasharray': '2 3', opacity: 0 }, svg);
+  const rect = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+  rect.addEventListener('pointermove', (ev) => {
+    const bb = svg.getBoundingClientRect(), px = (ev.clientX - bb.left) / bb.width * W;
+    let i = 0, best = Infinity; xs.forEach((x, k) => { const dd = Math.abs(x - px); if (dd < best) { best = dd; i = k; } });
+    guide.setAttribute('x1', xs[i]); guide.setAttribute('x2', xs[i]); guide.setAttribute('opacity', 1);
+    tip.replaceChildren(...fmt(i).map((t) => { const d = document.createElement('div'); d.textContent = t; return d; }));
+    tip.style.display = 'block'; const sx = xs[i] / W * bb.width;
+    tip.style.left = (sx > bb.width / 2 ? sx - tip.offsetWidth - 12 : sx + 12) + 'px'; tip.style.top = '8px';
+  });
+  rect.addEventListener('pointerleave', () => { tip.style.display = 'none'; guide.setAttribute('opacity', 0); });
+}
+/* ===== Price chart timeframe: 15m / 1h / 4h / 1d / 1w (candles from Binance; indicators recomputed on that timeframe) ===== */
+const TFS = {
+  '15m': { label: '۱۵ دقیقه', limit: 500, show: 192, title: '۲ روز اخیر · ۱۵ دقیقه‌ای · ساعت UTC' },
+  '1h': { label: '۱ ساعت', limit: 500, show: 168, title: '۷ روز اخیر · ۱ ساعته · ساعت UTC' },
+  '4h': { label: '۴ ساعت', limit: 500, show: 180, title: '۳۰ روز اخیر · ۴ ساعته · ساعت UTC' },
+  '1d': { label: 'روزانه', show: 180, title: '۱۸۰ روز اخیر' },
+  '1w': { label: 'هفتگی', limit: 500, show: 104, title: '۲ سال اخیر · هفتگی' }
+};
+let CHART_TF = '1d'; try { const t = localStorage.getItem('dash.tf'); if (t && TFS[t]) CHART_TF = t; } catch (e) {}
+const TF_CACHE = {}; let chartSeq = 0;
+function tlabel(t, tf, full) { const iso = new Date(t).toISOString(); return tf === '15m' || tf === '1h' || tf === '4h' ? (full ? iso.slice(0, 10) : iso.slice(5, 10)) + ' ' + iso.slice(11, 16) + (full ? ' UTC' : '') : full ? iso.slice(0, 10) : iso.slice(5, 10); }
+async function chartModel(M, tf) {
+  if (tf === '1d') return { ...M, tf: '1d', showN: TFS['1d'].show };
+  const cfg = TFS[tf], key = M.sym + '|' + tf, c0 = TF_CACHE[key]; let rows;
+  if (c0 && Date.now() - c0.t < 45000) rows = c0.rows; else { rows = (await klines(M.sym, tf, cfg.limit)).rows; TF_CACHE[key] = { t: Date.now(), rows }; }
+  if (rows.length < 30) throw new Error('کندل کافی نیست');
+  const c = rows.map((x) => x.c);
+  return { ...M, r: rows, c, e20: IND.ema(c, 20), e50: IND.ema(c, 50), e200: IND.ema(c, 200), bb: IND.bbands(c, 20, 2.5), rs: IND.rsi(c, 14), tf, showN: cfg.show };
+}
+async function refreshChart() {
+  if (!MODEL) return; const my = ++chartSeq, M = MODEL, tf = CHART_TF;
+  $('tf-title').textContent = TFS[tf].title;
+  [...$('tf-btns').children].forEach((b) => { const on = b.dataset.tf === tf; b.setAttribute('aria-pressed', on); b.style.fontWeight = on ? '700' : '400'; b.style.borderColor = on ? 'var(--c0)' : ''; });
+  try { const CM = await chartModel(M, tf); if (my !== chartSeq || M !== MODEL) return; $('tf-note').textContent = ''; drawPrice(CM); }
+  catch (e) { if (my !== chartSeq || M !== MODEL) return; $('tf-note').textContent = 'دریافت کندل ' + TFS[tf].label + ' ناموفق بود (' + (e.message || e) + ')؛ نمودار روزانه نمایش داده شد.'; $('tf-title').textContent = TFS['1d'].title; drawPrice({ ...M, tf: '1d', showN: 180 }); }
+}
+(() => { const box = $('tf-btns'); Object.keys(TFS).forEach((tf) => { const b = document.createElement('button'); b.dataset.tf = tf; b.textContent = TFS[tf].label; b.addEventListener('click', () => { CHART_TF = tf; try { localStorage.setItem('dash.tf', tf); } catch (e) {} refreshChart(); }); box.appendChild(b); }); })();
+function drawPrice(M) {
+  const box = $('pchart'); box.replaceChildren();
+  const N = Math.min(M.showN || 180, M.r.length), s = M.r.length - N, idx = [...Array(N).keys()].map((k) => k + s);
+  const W = Math.max(300, box.clientWidth), H = 340, m = { t: 10, r: 70, b: 24, l: 50 };
+  let lo = Infinity, hi = -Infinity; idx.forEach((i) => { lo = Math.min(lo, M.r[i].l, isNaN(M.bb.lo[i]) ? Infinity : M.bb.lo[i]); hi = Math.max(hi, M.r[i].h, isNaN(M.bb.hi[i]) ? -Infinity : M.bb.hi[i]); });
+  const lv = M.levels.filter((x) => x.price >= lo * 0.9 && x.price <= hi * 1.03); lv.forEach((x) => { lo = Math.min(lo, x.price); hi = Math.max(hi, x.price); });
+  lo *= 0.98; hi *= 1.01;
+  const X = (k) => m.l + k / (N - 1) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': M.sym + ' ' + (M.tf || '1d') + ' close with EMAs, Bollinger band and key levels' }, box);
+  niceTicks(lo, hi, 6).forEach((t) => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: 'var(--grid)' }, svg); el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = (hi >= 20000 ? (t / 1000) + 'k' : fp(t)); });
+  const step = Math.max(1, Math.round(N / Math.max(2, Math.floor(W / 100))));
+  for (let k = 0; k < N; k += step) el('text', { x: X(k), y: H - 6, 'text-anchor': 'middle' }, svg).textContent = tlabel(M.r[idx[k]].t, M.tf);
+  // band
+  let up = '', dn = ''; idx.forEach((i, k) => { if (isNaN(M.bb.lo[i])) return; up += (up ? 'L' : 'M') + X(k) + ',' + Y(M.bb.hi[i]); dn = 'L' + X(k) + ',' + Y(M.bb.lo[i]) + dn; });
+  if (up) el('path', { d: up + dn + 'Z', fill: 'var(--band)' }, svg);
+  lv.forEach((x) => { const col = x.kind === 'support' ? 'var(--ok)' : 'var(--bad)';
+    el('line', { x1: m.l, x2: W - m.r, y1: Y(x.price), y2: Y(x.price), stroke: col, 'stroke-dasharray': '4 3', opacity: 0.75 }, svg);
+    const tx = el('text', { x: W - m.r + 4, y: Y(x.price) + 4 }, svg); tx.textContent = f0(x.price); tx.style.fill = col; });
+  [[M.e200, 'var(--c3)', 1.3], [M.e50, 'var(--c2)', 1.3], [M.e20, 'var(--c1)', 1.3], [M.c, 'var(--c0)', 2]].forEach(([a, col, w]) =>
+    el('path', { d: pathFrom(idx.map((i, k) => [X(k), Y(a[i])])), fill: 'none', stroke: col, 'stroke-width': w }, svg));
+  setupTip(box, svg, idx.map((_, k) => X(k)), W, m, H, (k) => { const i = idx[k]; return [tlabel(M.r[i].t, M.tf, true), 'Close: ' + f0(M.c[i]), 'EMA20: ' + f0(M.e20[i]), 'EMA50: ' + f0(M.e50[i]), 'EMA200: ' + f0(M.e200[i]), 'RSI: ' + f1(M.rs[i])]; });
+}
+function drawRSI(M) {
+  const box = $('rchart'); box.replaceChildren();
+  const N = Math.min(180, M.r.length), s = M.r.length - N, idx = [...Array(N).keys()].map((k) => k + s);
+  const W = Math.max(280, box.clientWidth), H = 160, m = { t: 8, r: 10, b: 22, l: 28 };
+  const X = (k) => m.l + k / (N - 1) * (W - m.l - m.r), Y = (v) => m.t + (1 - v / 100) * (H - m.t - m.b);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Daily RSI 14' }, box);
+  [[30, 'var(--ok)'], [50, 'var(--grid)'], [70, 'var(--bad)']].forEach(([v, col]) => { el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: col, 'stroke-dasharray': v === 50 ? '' : '4 3' }, svg); el('text', { x: m.l - 4, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v; });
+  const step = Math.max(1, Math.round(N / Math.max(2, Math.floor(W / 100))));
+  for (let k = 0; k < N; k += step) el('text', { x: X(k), y: H - 6, 'text-anchor': 'middle' }, svg).textContent = dstr(M.r[idx[k]].t).slice(5);
+  el('path', { d: pathFrom(idx.map((i, k) => [X(k), Y(M.rs[i])])), fill: 'none', stroke: 'var(--c0)', 'stroke-width': 1.6 }, svg);
+  setupTip(box, svg, idx.map((_, k) => X(k)), W, m, H, (k) => [dstr(M.r[idx[k]].t) + ' · RSI ' + f1(M.rs[idx[k]])]);
+}
+
+function drawMACD(M) {
+  const box = $('mchart'); box.replaceChildren();
+  const N = Math.min(180, M.r.length), s = M.r.length - N, idx = [...Array(N).keys()].map((k) => k + s);
+  const W = Math.max(280, box.clientWidth), H = 160, m = { t: 8, r: 10, b: 22, l: 50 };
+  let lo = 0, hi = 0; idx.forEach((i) => { const v = M.mc.hist[i]; if (!isNaN(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  lo *= 1.1; hi = hi * 1.1 || 1;
+  const X = (k) => m.l + k / (N - 1) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'MACD histogram' }, box);
+  niceTicks(lo, hi, 4).forEach((t) => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: 'var(--grid)' }, svg); el('text', { x: m.l - 4, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = fp(t); });
+  el('line', { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: 'var(--muted)' }, svg);
+  const bw = Math.max(1.5, (W - m.l - m.r) / N - 1.5);
+  idx.forEach((i, k) => { const v = M.mc.hist[i]; if (isNaN(v)) return; const y0 = Y(0), y1 = Y(v);
+    el('rect', { x: X(k) - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), fill: v >= 0 ? 'var(--ok)' : 'var(--bad)', opacity: 0.85 }, svg); });
+  const step = Math.max(1, Math.round(N / Math.max(2, Math.floor(W / 100))));
+  for (let k = 0; k < N; k += step) el('text', { x: X(k), y: H - 6, 'text-anchor': 'middle' }, svg).textContent = dstr(M.r[idx[k]].t).slice(5);
+  setupTip(box, svg, idx.map((_, k) => X(k)), W, m, H, (k) => [dstr(M.r[idx[k]].t) + ' · MACD ' + f0(M.mc.hist[idx[k]])]);
+}
+
+/* ===== Auto technical summary ===== */
+function autoSummary(M) {
+  const n = M.n, p = M.price, ul = $('auto-list'); ul.replaceChildren();
+  const e20 = M.e20[n], e50 = M.e50[n], e200 = M.e200[n], has200 = !isNaN(e200);
+  const rel = (name, v) => `${p > v ? 'بالای' : 'زیر'} ${name} (${fp(v)})`;
+  const up = p > e20 && e20 > e50 && (!has200 || e50 > e200), dn = p < e20 && e20 < e50 && (!has200 || e50 < e200);
+  const arr = up ? 'آرایش میانگین‌ها صعودی است' : dn ? 'آرایش میانگین‌ها نزولی است' : 'آرایش میانگین‌ها مختلط است (هم‌جهت نیستند)';
+  const dir = M.st.dir[n], adx = M.ax.adx[n], hN = M.mc.hist[n], hP = M.mc.hist[n - 1];
+  const bl = M.bb.lo[n], bh = M.bb.hi[n], pb = (p - bl) / (bh - bl) * 100;
+  const sup = M.levels.filter((x) => x.kind === 'support').sort((a, b) => b.price - a.price)[0];
+  const res = M.levels.filter((x) => x.kind === 'resistance').sort((a, b) => a.price - b.price)[0];
+  const dist = (x) => (x.price / p - 1) * 100;
+  const items = [
+    `روند: ${arr}؛ قیمت ${rel('EMA20', e20)}، ${rel('EMA50', e50)}${has200 ? '، ' + rel('EMA200', e200) : ' (کندل کافی برای EMA200 نیست)'}. سوپرترند ${dir < 0 ? 'نزولی' : 'صعودی'} است (${fp(M.st.line[n])}).`,
+    `قدرت روند: ADX ${f1(adx)} است (${adx >= 25 ? 'روند قوی' : 'روند ضعیف یا نوسانی'})؛ ${M.ax.dip[n] > M.ax.dim[n] ? 'جهت‌دهی با خریداران' : 'جهت‌دهی با فروشندگان'} (+DI ${f1(M.ax.dip[n])} در برابر −DI ${f1(M.ax.dim[n])}).`,
+    `مومنتوم: RSI روزانه ${f1(M.rs[n])} (${M.rs[n] < 30 ? 'اشباع فروش' : M.rs[n] > 70 ? 'اشباع خرید' : 'محدوده‌ی عادی'}) و هفتگی ${f1(M.rsiW)}؛ هیستوگرام MACD ${hN < 0 ? 'منفی' : 'مثبت'} و ${Math.abs(hN) < Math.abs(hP) ? 'در حال کوچک شدن' : 'در حال بزرگ شدن'} است.` + (M.div ? ' ' + (M.div.lowerLow && M.div.higherRsi ? 'نشانه‌ی احتمالی واگرایی مثبت در کف‌ها دیده می‌شود (با بسته شدن کندل تأیید شود).' : M.div.lowerLow ? 'واگرایی صعودی در کف‌ها دیده نمی‌شود.' : 'قیمت هنوز کف قبلی را نشکسته است.') : ''),
+    `نوسان: ${p < bl ? 'قیمت زیر باند پایین بولینگر است' : p > bh ? 'قیمت بالای باند بالای بولینگر است' : 'قیمت داخل باند بولینگر است (٪B ≈ ' + f0(pb) + ')'}؛ ATR روزانه ${f2(M.at[n] / p * 100)}٪ قیمت است.`,
+    `حجم: حجم کندل کامل دیروز ${M.volRel > 0 ? '+' : ''}${f0(M.volRel)}٪ نسبت به میانگین ۳۰ روز است.`,
+    sup || res ? `سطوح: ${sup ? 'نزدیک‌ترین حمایت ' + sup.name + ' ' + fp(sup.price) + ' (' + f1(dist(sup)) + '٪)' : 'حمایتی در بازه‌ی محاسبه نیست'}؛ ${res ? 'نزدیک‌ترین مقاومت ' + res.name + ' ' + fp(res.price) + ' (+' + f1(dist(res)) + '٪)' : 'مقاومتی در بازه‌ی محاسبه نیست'}.` : null,
+    sup && res ? `سناریو (تحلیل، نه توصیه): بسته شدن روزانه بالای ${fp(res.price)} ساختار کوتاه‌مدت را بهتر می‌کند؛ بسته شدن روزانه زیر ${fp(sup.price)} ضعف را ادامه‌دار نشان می‌دهد. کندل امروز تا بسته شدن قطعی نیست.` : null
+  ].filter(Boolean);
+  items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+}
+
+/* ===== Fundamentals ===== */
+const CG_IDS = { BTC: 'bitcoin', ETH: 'ethereum', BNB: 'binancecoin', SOL: 'solana', XRP: 'ripple', DOGE: 'dogecoin', ADA: 'cardano', TRX: 'tron', AVAX: 'avalanche-2', LINK: 'chainlink', TON: 'the-open-network', DOT: 'polkadot', LTC: 'litecoin', BCH: 'bitcoin-cash', SUI: 'sui', NEAR: 'near' };
+const CG = 'https://api.coingecko.com/api/v3', LL = 'https://api.llama.fi', MP = 'https://mempool.space/api';
+const FUND_CACHE = {}, FUND_TTL = 600000;
+async function cgId(sym) {
+  if (CG_IDS[sym]) return CG_IDS[sym];
+  const j = await getJSON(CG + '/search?query=' + encodeURIComponent(sym));
+  const m = (j.coins || []).filter((c) => String(c.symbol).toUpperCase() === sym).sort((a, b) => (a.market_cap_rank || 1e9) - (b.market_cap_rank || 1e9))[0];
+  if (!m) throw new Error('not found'); return m.id;
+}
+async function fetchFund(sym) {
+  const F = { sym, t: Date.now(), src: {} };
+  const tag = (k, p) => Promise.resolve(p).then((v) => { F.src[k] = true; return v; }, () => { F.src[k] = false; return null; });
+  try { F.id = await cgId(sym); } catch (e) { F.id = null; F.src.coingecko = false; }
+  const [mk, gl, chains] = await Promise.all([
+    F.id ? tag('coingecko', getJSON(CG + '/coins/markets?vs_currency=usd&ids=' + F.id + '&price_change_percentage=7d,30d,1y')) : null,
+    tag('global', getJSON(CG + '/global')),
+    tag('defillama', getJSON(LL + '/v2/chains'))
+  ]);
+  F.mk = Array.isArray(mk) ? mk[0] || null : null; F.gl = gl && gl.data || null;
+  F.chain = F.id && Array.isArray(chains) ? chains.find((c) => c.gecko_id === F.id) || null : null;
+  const jobs = [];
+  if (F.chain) {
+    const nm = encodeURIComponent(F.chain.name), q = '?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true';
+    jobs.push(tag('llamaTvl', getJSON(LL + '/v2/historicalChainTvl/' + nm)).then((v) => (F.tvlH = v)));
+    jobs.push(tag('llamaFees', getJSON(LL + '/overview/fees/' + nm + q)).then((v) => (F.fees = v)));
+    jobs.push(tag('llamaRev', getJSON(LL + '/overview/fees/' + nm + q + '&dataType=dailyRevenue')).then((v) => (F.rev = v)));
+  }
+  if (sym === 'BTC') jobs.push(tag('mempool', Promise.all([getJSON(MP + '/v1/mining/hashrate/3m'), getJSON(MP + '/v1/difficulty-adjustment'), getJSON(MP + '/blocks/tip/height')])).then((v) => (F.btc = v && { hr: v[0], da: v[1], height: +v[2] })));
+  await Promise.all(jobs);
+  return F;
+}
+const fU = (v) => { if (v == null || isNaN(v)) return '—'; const a = Math.abs(v), sg = v < 0 ? '−' : '';
+  return sg + '$' + (a >= 1e12 ? (a / 1e12).toFixed(2) + 'T' : a >= 1e9 ? (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(1) + 'K' : a.toFixed(0)); };
+const fN = (v) => { if (v == null || isNaN(v)) return '—'; const a = Math.abs(v); return a >= 1e12 ? (v / 1e12).toFixed(2) + 'T' : a >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v.toFixed(2); };
+const fPc = (v, d = 1) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + '٪');
+const pcCls = (v) => (v == null || isNaN(v) ? null : v < 0 ? 'bad' : 'ok');
+const isoDay = (t) => { const d = new Date(t); return isNaN(d) ? '—' : d.toISOString().slice(0, 10); };
+function fundGroups(F) {
+  const G = [], m = F.mk, g = F.gl, name = coinName(F.sym), flags = [], miss = [];
+  const add = (t, cls) => flags.push({ t, cls });
+  // market
+  if (g) {
+    const tot = g.total_market_cap && g.total_market_cap.usd, dom = g.market_cap_percentage || {};
+    G.push(['بازار کل ارزهای دیجیتال', [
+      ['ارزش کل بازار', fU(tot)], ['تغییر ۲۴ ساعته‌ی کل بازار', fPc(g.market_cap_change_percentage_24h_usd), pcCls(g.market_cap_change_percentage_24h_usd)],
+      ['دامیننس BTC', dom.btc != null ? dom.btc.toFixed(1) + '٪' : '—'], ['دامیننس ETH', dom.eth != null ? dom.eth.toFixed(1) + '٪' : '—'],
+      ...(m && tot ? [['سهم ' + F.sym + ' از کل بازار', (m.market_cap / tot * 100).toFixed(2) + '٪']] : [])
+    ]]);
+  } else miss.push('بازار کل');
+  // valuation & supply
+  if (m) {
+    const fdvR = m.fully_diluted_valuation && m.market_cap ? m.fully_diluted_valuation / m.market_cap : null;
+    const circPct = m.max_supply ? m.circulating_supply / m.max_supply * 100 : null;
+    const volR = m.market_cap ? m.total_volume / m.market_cap * 100 : null;
+    G.push(['ارزش‌گذاری و عرضه', [
+      ['ارزش بازار', fU(m.market_cap) + (m.market_cap_rank ? ' · رتبه‌ی ' + m.market_cap_rank : '')],
+      ['FDV (ارزش با عرضه‌ی کامل)', fU(m.fully_diluted_valuation)], ['FDV ÷ ارزش بازار', fdvR == null ? '—' : fdvR.toFixed(2) + '×', fdvR == null ? null : fdvR >= 3 ? 'bad' : fdvR >= 1.5 ? 'warn' : 'ok'],
+      ['عرضه‌ی در گردش', fN(m.circulating_supply)], ['حداکثر عرضه', m.max_supply ? fN(m.max_supply) + ' (' + circPct.toFixed(0) + '٪ در گردش)' : 'بدون سقف یا نامشخص'],
+      ['حجم ۲۴ ساعته ÷ ارزش بازار', volR == null ? '—' : volR.toFixed(1) + '٪'],
+      ['فاصله از سقف تاریخی', fPc(m.ath_change_percentage) + (m.ath_date ? ' (' + String(m.ath_date).slice(0, 10) + ')' : ''), pcCls(m.ath_change_percentage)],
+      ['تغییر ۷ روزه', fPc(m.price_change_percentage_7d_in_currency), pcCls(m.price_change_percentage_7d_in_currency)],
+      ['تغییر ۳۰ روزه', fPc(m.price_change_percentage_30d_in_currency), pcCls(m.price_change_percentage_30d_in_currency)],
+      ['تغییر ۱ ساله', fPc(m.price_change_percentage_1y_in_currency), pcCls(m.price_change_percentage_1y_in_currency)]
+    ]]);
+    if (fdvR != null && fdvR >= 3) add('FDV بیش از ۳ برابر ارزش بازار است؛ بخش بزرگی از عرضه هنوز وارد گردش نشده و آنلاک‌های آینده می‌توانند فشار عرضه بسازند (زمان‌بندی آنلاک در این داشبورد نیست).', 'bad');
+    else if (fdvR != null && fdvR >= 1.5) add('FDV حدود ' + fdvR.toFixed(1) + ' برابر ارزش بازار است؛ احتمال تورم عرضه‌ی آینده وجود دارد.', 'warn');
+    if (circPct != null && circPct < 50) add('کمتر از نیمی از حداکثر عرضه در گردش است (' + circPct.toFixed(0) + '٪).', 'warn');
+    if (!m.max_supply) add('حداکثر عرضه‌ی مشخصی ثبت نشده؛ تورم یا کاهش عرضه را از برنامه‌ی انتشار خود پروژه بررسی کن.', 'warn');
+    if (volR != null && volR < 2) add('حجم معاملات نسبت به ارزش بازار کم است (' + volR.toFixed(1) + '٪)؛ نقدشوندگی ضعیف‌تر و لغزش بیشتر محتمل است.', 'warn');
+    if (volR != null && volR > 15) add('حجم معاملات نسبت به ارزش بازار بالاست (' + volR.toFixed(1) + '٪)؛ نشانه‌ی هیجان یا فروش فشرده.', 'warn');
+    if (m.ath_change_percentage != null && m.ath_change_percentage <= -70) add('قیمت بیش از ۷۰٪ زیر سقف تاریخی است.', 'warn');
+    else if (m.ath_change_percentage != null && m.ath_change_percentage >= -10) add('قیمت نزدیک سقف تاریخی است.', 'warn');
+  } else miss.push('ارزش‌گذاری و عرضه (CoinGecko)');
+  // network economics
+  if (F.chain) {
+    const rows = [['شبکه در DefiLlama', F.chain.name], ['TVL', fU(F.chain.tvl)]];
+    const H = Array.isArray(F.tvlH) ? F.tvlH : null;
+    if (H && H.length > 31) { const L = H[H.length - 1].tvl, c7 = (L / H[H.length - 8].tvl - 1) * 100, c30 = (L / H[H.length - 31].tvl - 1) * 100;
+      rows.push(['تغییر TVL در ۷ روز', fPc(c7), pcCls(c7)], ['تغییر TVL در ۳۰ روز', fPc(c30), pcCls(c30)]);
+      if (c30 <= -20) add('TVL شبکه در ۳۰ روز بیش از ۲۰٪ کم شده (' + fPc(c30) + ')؛ خروج سرمایه از اکوسیستم.', 'bad'); else if (c30 >= 20) add('TVL شبکه در ۳۰ روز بیش از ۲۰٪ زیاد شده (' + fPc(c30) + ').', 'ok'); }
+    if (m && F.chain.tvl > 0) rows.push(['ارزش بازار ÷ TVL', (m.market_cap / F.chain.tvl).toFixed(2) + '×']);
+    const fe = F.fees, rv = F.rev;
+    if (fe && fe.total30d != null) {
+      const ann = fe.total30d * 365 / 30, grow = fe.total60dto30d ? (fe.total30d / fe.total60dto30d - 1) * 100 : null;
+      rows.push(['کارمزد ۲۴ ساعته', fU(fe.total24h)], ['کارمزد ۳۰ روزه', fU(fe.total30d)], ['رشد کارمزد ۳۰ روز نسبت به ۳۰ روز قبل', fPc(grow), pcCls(grow)]);
+      if (m && ann > 0) rows.push(['ارزش بازار ÷ کارمزد سالانه (از ۳۰ روز)', (m.market_cap / ann).toFixed(1) + '×']);
+      if (grow != null && grow <= -25) add('کارمزد ۳۰ روز اخیر نسبت به ۳۰ روز قبل ' + fPc(grow) + ' شده؛ فعالیت اقتصادی شبکه افت کرده.', 'warn');
+    }
+    if (rv && rv.total30d != null) { rows.push(['درآمد پروتکل ۳۰ روزه', fU(rv.total30d)]); if (m && rv.total30d > 0) rows.push(['ارزش بازار ÷ درآمد سالانه', (m.market_cap / (rv.total30d * 365 / 30)).toFixed(1) + '×']); }
+    G.push(['اقتصاد شبکه (DefiLlama)', rows]);
+  } else if (F.sym !== 'BTC') miss.push('اقتصاد شبکه: برای ' + F.sym + ' شبکه‌ی مستقل در DefiLlama پیدا نشد یا دریافت نشد');
+  // BTC network
+  if (F.sym === 'BTC') {
+    if (F.btc) {
+      const hr = F.btc.hr, da = F.btc.da, hs = hr.hashrates || [], avg = (a) => a.reduce((x, y) => x + y.avgHashrate, 0) / a.length;
+      const rows = [['هش‌ریت فعلی', (hr.currentHashrate / 1e18).toFixed(0) + ' EH/s'], ['دشواری', (hr.currentDifficulty / 1e12).toFixed(1) + ' T']];
+      if (hs.length >= 40) { const now = avg(hs.slice(-7)), old = avg(hs.slice(-37, -30)), ch = (now / old - 1) * 100;
+        rows.push(['تغییر هش‌ریت (میانگین ۷ روزه) نسبت به ۳۰ روز قبل', fPc(ch), pcCls(ch)]);
+        if (ch <= -10) add('هش‌ریت نسبت به ۳۰ روز قبل ' + fPc(ch) + ' شده؛ فشار روی ماینرها.', 'warn'); }
+      rows.push(['تعدیل بعدی دشواری', fPc(da.difficultyChange, 2) + ' · ' + da.remainingBlocks + ' بلوک مانده · ≈ ' + isoDay(da.estimatedRetargetDate), da.difficultyChange < 0 ? 'warn' : null]);
+      const left = 1050000 - F.btc.height, days = left * 10 / 1440;
+      rows.push(['ارتفاع بلوک', F.btc.height.toLocaleString('en-US')], ['تا هاوینگ بعدی (بلوک ۱٬۰۵۰٬۰۰۰)', left.toLocaleString('en-US') + ' بلوک ≈ ' + f0(days) + ' روز (تقریباً ' + isoDay(Date.now() + days * 864e5).slice(0, 7) + ')']);
+      G.push(['شبکه‌ی بیت‌کوین (mempool.space)', rows]);
+    } else miss.push('شبکه‌ی بیت‌کوین (mempool.space)');
+  }
+  return { G, flags, miss };
+}
+function renderFund(F) {
+  $('fund-sym').textContent = '· ' + F.sym;
+  const names = { coingecko: 'CoinGecko', global: 'CoinGecko (بازار کل)', defillama: 'DefiLlama', llamaTvl: 'TVL', llamaFees: 'کارمزد', llamaRev: 'درآمد', mempool: 'mempool.space' };
+  $('fund-src').textContent = 'منبع‌ها: ' + Object.keys(F.src).map((k) => (names[k] || k) + (F.src[k] ? ' ✓' : ' ✗')).join(' · ') + ' · ' + new Date(F.t).toLocaleTimeString('fa-IR');
+  let R; try { R = fundGroups(F); } catch (e) { $('fund-grid').replaceChildren(); $('fund-flags').replaceChildren(); $('fund-miss').textContent = 'پاسخ یکی از منبع‌ها شکل غیرمنتظره داشت و بخش بنیادی نمایش داده نشد (' + (e.message || e) + ').'; return; }
+  const { G, flags, miss } = R, grid = $('fund-grid'); grid.replaceChildren();
+  G.forEach(([title, rows]) => {
+    const card = document.createElement('div'); const h = document.createElement('h3'); h.style.cssText = 'font-size:14px;margin:0 0 4px'; h.textContent = title; card.appendChild(h);
+    const tw = document.createElement('div'); tw.className = 'tw'; const tb = document.createElement('table'); const tbd = document.createElement('tbody');
+    rows.forEach(([a, b, cls]) => { const tr = document.createElement('tr'); const t1 = document.createElement('td'); t1.textContent = a; const t2 = document.createElement('td'); t2.className = 'num' + (cls ? ' ' + cls : ''); t2.style.textAlign = 'left'; t2.textContent = b; tr.append(t1, t2); tbd.appendChild(tr); });
+    tb.appendChild(tbd); tw.appendChild(tb); card.appendChild(tw); grid.appendChild(card); });
+  const ul = $('fund-flags'); ul.replaceChildren();
+  if (!flags.length) { const li = document.createElement('li'); li.textContent = G.length ? 'با قاعده‌های بالا پرچم خاصی روشن نشد.' : 'داده‌ای برای پرچم‌ها دریافت نشد.'; ul.appendChild(li); }
+  flags.forEach((f) => { const li = document.createElement('li'); li.textContent = f.t; if (f.cls) li.className = f.cls; ul.appendChild(li); });
+  $('fund-miss').textContent = miss.length ? 'دریافت نشد یا موجود نیست: ' + miss.join('؛ ') + '. اگر چند منبع با هم ✗ شده‌اند، معمولاً اینترنت یا محدودیت نرخ (rate limit) است؛ چند دقیقه بعد «به‌روزرسانی» را بزن.' : '';
+}
+async function loadFund(sym) {
+  const c = FUND_CACHE[sym];
+  if (c && Date.now() - c.t < FUND_TTL) { renderFund(c); return; }
+  $('fund-src').textContent = 'در حال دریافت داده‌ی بنیادی ' + sym + '…';
+  let F; try { F = await fetchFund(sym); } catch (e) { F = { sym, t: Date.now(), src: {}, id: null }; }
+  if (Object.values(F.src).some(Boolean)) FUND_CACHE[sym] = F;
+  if (sym === SYMBOL) { try { renderFund(F); } catch (e) { $('fund-src').textContent = 'نمایش داده‌ی بنیادی ناموفق بود (' + (e.message || e) + ')'; } }
+}
+
+/* ===== Main ===== */
+const SYM_RE = /^[A-Z0-9]{2,12}$/;
+function readSym() {
+  let q = (location.hash || '').replace('#', '').toUpperCase();
+  if (!q) { try { q = localStorage.getItem('dash.sym') || ''; } catch (e) {} }
+  return SYM_RE.test(q) ? q : 'BTC';
+}
+let SYMBOL = readSym(), MODEL = null, busy = false, seq = 0;
+const sel = $('coin'), cust = $('custom'), custGo = $('customgo');
+COINS.forEach(([s, name]) => { const o = document.createElement('option'); o.value = s; o.textContent = name + ' (' + s + ')'; sel.appendChild(o); });
+{ const o = document.createElement('option'); o.value = '__custom'; o.textContent = 'ارز دیگر…'; sel.appendChild(o); }
+function syncMenu() {
+  if (COINS.some((c) => c[0] === SYMBOL)) { sel.value = SYMBOL; cust.style.display = custGo.style.display = 'none'; }
+  else { sel.value = '__custom'; cust.value = SYMBOL; cust.style.display = custGo.style.display = ''; }
+}
+function setSym(s) {
+  SYMBOL = s; MODEL = null; syncMenu();
+  try { localStorage.setItem('dash.sym', s); } catch (e) {}
+  try { history.replaceState(null, '', '#' + s); } catch (e) { try { location.hash = s; } catch (e2) {} }
+  document.body.classList.add('loading'); $('takeaway').textContent = 'در حال دریافت داده‌ی ' + coinName(s) + '…';
+  load(true);
+}
+sel.addEventListener('change', () => {
+  if (sel.value === '__custom') { cust.style.display = custGo.style.display = ''; cust.focus(); } else setSym(sel.value);
+});
+function goCustom() {
+  let q = cust.value.trim().toUpperCase().replace(/[-_\/\s]/g, ''); if (q.endsWith('USDT') && q.length > 4) q = q.slice(0, -4);
+  if (!SYM_RE.test(q)) { $('err').textContent = 'نماد نامعتبر است؛ فقط حروف و عدد انگلیسی (مثل PEPE یا 1000SHIB).'; $('err').style.display = 'block'; return; }
+  setSym(q);
+}
+custGo.addEventListener('click', goCustom);
+cust.addEventListener('keydown', (e) => { if (e.key === 'Enter') goCustom(); });
+async function load(force) {
+  if (busy && !force) return;
+  const my = ++seq, sym = SYMBOL; busy = true; $('refresh').textContent = '… در حال دریافت'; $('err').style.display = 'none';
+  try { const D = await fetchAll(sym); if (my !== seq) return; MODEL = compute(D, sym); render(MODEL); loadFund(sym); }
+  catch (e) { if (my !== seq) return; $('coin-title').textContent = coinName(sym); $('err').textContent = 'داده‌ی ' + sym + '/USDT از Binance دریافت نشد (' + (e.message || e) + '). اتصال اینترنت یا فیلترشکن را بررسی کن؛ اگر نماد را دستی وارد کرده‌ای مطمئن شو در Binance با جفت USDT وجود دارد. بعد «به‌روزرسانی» را بزن.'; $('err').style.display = 'block'; }
+  finally { if (my === seq) { busy = false; $('refresh').textContent = '↻ به‌روزرسانی'; } }
+}
+$('refresh').addEventListener('click', () => { const c = FUND_CACHE[SYMBOL]; if (c && Date.now() - c.t > 60000) delete FUND_CACHE[SYMBOL]; load(true); });
+let timer = null;
+$('auto').addEventListener('change', (e) => { clearInterval(timer); if (e.target.checked) timer = setInterval(() => load(false), 60000); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => MODEL && (refreshChart(), drawRSI(MODEL), drawMACD(MODEL)), 150); });
+syncMenu(); load(true);
+
+/* ===== Alerts: report levels + custom levels, price polled every 20 s; also used by the V2 signal engine ===== */
+(() => {
+  // Levels from the 20 Dec report (BTC only). Update this list when you write a new report.
+  const REPORT_LEVELS = { BTC: [[53244, 'سوپرترند روزانه'], [50794, 'قیمت تحقق‌یافته'], [50000, 'عدد رُند'], [48745, 'سقف ۱۳ دسامبر'], [45000, 'بی‌اعتباری بازیابی'], [42507, 'کف ۱۶ دسامبر'], [40833, 'کف ۵ دسامبر']] };
+  const LOG_KEY = 'dash.al.log';
+  const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const fmt = (x) => Number(x).toLocaleString('en-US', { maximumFractionDigits: x >= 100 ? 1 : 4 });
+  const sym = () => (typeof SYMBOL !== 'undefined' ? SYMBOL : 'BTC');
+  const customKey = (s) => 'dash.al.custom.' + s;
+  const levels = (s) => [...(REPORT_LEVELS[s] || []).map(([p, n]) => ({ p, n, src: 'گزارش' })), ...ld(customKey(s), []).map((p) => ({ p, n: 'سطح دلخواه', src: 'دلخواه', custom: true }))].sort((a, b) => b.p - a.p);
+  const last = {}, cool = {}; let price = null, title0 = null;
+  async function px(s) { let err; for (const h of KLINE_HOSTS) { try { const d = await getJSON(`${h}/api/v3/ticker/price?symbol=${s}USDT`, 8000); const v = +d.price; if (v > 0) return v; } catch (e) { err = e; } } throw err || new Error('no price'); }
+  function beep() { try { if (!$('al-sound').checked) return; const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(A.destination); o.start(); setTimeout(() => { o.stop(); A.close(); }, 250); } catch (e) {} }
+  function renderLog() { const tb = $('al-log'), rows = ld(LOG_KEY, []);
+    tb.replaceChildren(); if (!rows.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = 'هنوز هشداری نیست.'; tr.appendChild(td); tb.appendChild(tr); return; }
+    rows.slice().reverse().forEach((r) => { const tr = document.createElement('tr'); [new Date(r.t).toLocaleString('fa-IR'), r.msg].forEach((t, i) => { const td = document.createElement('td'); if (i === 1 && r.kind === 'signal') td.className = 'ok'; td.textContent = t; tr.appendChild(td); }); tb.appendChild(tr); }); }
+  function notify(msg, kind) {
+    const rows = ld(LOG_KEY, []); rows.push({ t: Date.now(), msg, kind: kind || 'level' }); sv(LOG_KEY, rows.slice(-40)); renderLog(); beep();
+    try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification('داشبورد ' + sym(), { body: msg }); } catch (e) {}
+    try { if (title0 == null) { title0 = document.title; document.title = '🔔 ' + msg.slice(0, 60); setTimeout(() => { document.title = title0; title0 = null; }, 10000); } } catch (e) {}
+  }
+  window.dashAlert = notify;
+  function renderLevels() { const s = sym(), L = levels(s), tb = $('al-levels'); tb.replaceChildren();
+    L.forEach((x) => { const tr = document.createElement('tr'), dist = price ? (x.p / price - 1) * 100 : null;
+      [fmt(x.p), x.n, dist == null ? '—' : (dist > 0 ? '+' : '') + dist.toFixed(2) + '٪', x.src].forEach((t, i) => { const td = document.createElement('td'); if (i < 3 && i !== 1) td.className = 'num'; td.textContent = t; tr.appendChild(td); });
+      const td = document.createElement('td'); if (x.custom) { const b = document.createElement('button'); b.textContent = '✕'; b.addEventListener('click', () => { sv(customKey(s), ld(customKey(s), []).filter((v) => v !== x.p)); renderLevels(); }); td.appendChild(b); } tr.appendChild(td); tb.appendChild(tr); });
+    if (!L.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 5; td.textContent = 'برای این ارز سطحی ثبت نشده؛ سطح دلخواه اضافه کن.'; tr.appendChild(td); tb.appendChild(tr); }
+    const up = L.filter((x) => price && x.p > price).pop(), dn = L.find((x) => price && x.p < price);
+    $('al-up').textContent = up ? fmt(up.p) + ' (' + ((up.p / price - 1) * 100).toFixed(2) + '٪)' : '—'; $('al-dn').textContent = dn ? fmt(dn.p) + ' (' + ((dn.p / price - 1) * 100).toFixed(2) + '٪)' : '—'; }
+  function check(s, p) { const prev = last[s]; last[s] = p; if (prev == null) return; const now = Date.now();
+    levels(s).forEach((x) => { const key = s + '|' + x.p; let kind = null;
+      if (prev < x.p && p >= x.p) kind = 'up'; else if (prev > x.p && p <= x.p) kind = 'dn';
+      if (kind) { if (cool[key + kind] && now - cool[key + kind] < 600000) return; cool[key + kind] = now; notify(`${s}: قیمت ${fmt(p)} ${kind === 'up' ? 'بالای' : 'زیر'} ${fmt(x.p)} (${x.n}) رفت`); return; }
+      if (Math.abs(p / x.p - 1) <= 0.003 && !(cool[key + 'near'] && now - cool[key + 'near'] < 3600000)) { cool[key + 'near'] = now; notify(`${s}: قیمت ${fmt(p)} به ${fmt(x.p)} (${x.n}) نزدیک شد`); } }); }
+  async function tick() { const s = sym(); try { const p = await px(s); if (s !== sym()) return; price = p; $('al-price').textContent = fmt(p); $('al-status').textContent = 'آخرین بررسی: ' + new Date().toLocaleTimeString('fa-IR') + ' · ' + s + '/USDT'; check(s, p); renderLevels(); }
+    catch (e) { $('al-status').textContent = 'دریافت قیمت ناموفق بود (' + (e.message || e) + '). اتصال یا فیلترشکن را بررسی کن.'; } }
+  function notifState() { const b = $('al-notify'); if (typeof Notification === 'undefined') { b.textContent = 'اعلان مرورگر پشتیبانی نمی‌شود'; b.disabled = true; return; } b.textContent = Notification.permission === 'granted' ? 'اعلان مرورگر فعال است' : Notification.permission === 'denied' ? 'اعلان مسدود است (از تنظیمات مرورگر باز کن)' : 'فعال‌سازی اعلان مرورگر'; }
+  $('al-notify').addEventListener('click', () => { try { Notification.requestPermission().then(notifState); } catch (e) {} });
+  $('al-add').addEventListener('click', () => { const v = Number($('al-new').value); if (!(v > 0)) return; const k = customKey(sym()), a = ld(k, []); if (!a.includes(v)) { a.push(v); sv(k, a); } $('al-new').value = ''; renderLevels(); });
+  $('al-clear').addEventListener('click', () => { sv(LOG_KEY, []); renderLog(); });
+  notifState(); renderLog(); renderLevels(); tick(); setInterval(tick, 20000);
+})();
+
+/* ===== V2: BTC/ETH Binance USD-M futures signal engine (manual execution only) ===== */
+(() => {
+  const V2_API='https://fapi.binance.com/fapi/v1/klines';
+  const V2_KEY='dash.v2.journal';
+  const V2_TRADE_KEY='dash.v2.tradeDay';
+  const v2fmt=(x)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:x>=100?1: x>=1?3:6}):'—';
+  const v2day=()=>new Date().toLocaleDateString('en-CA');
+  const v2load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+  const v2save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  let v2busy=false, v2signals={};
+  async function v2kl(sym,tf,limit=260){
+    const u=V2_API+'?symbol='+sym+'USDT&interval='+tf+'&limit='+limit;
+    const r=await fetch(u,{cache:'no-store'}); if(!r.ok)throw new Error('Binance Futures HTTP '+r.status);
+    const a=await r.json(); const now=Date.now();
+    // Drop the still-forming candle. Only completed bars can create signals.
+    return a.filter(k=>Number(k[6])<now).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}));
+  }
+  const ema=(a,n)=>{if(a.length<n)return [];let x=a.slice(0,n).reduce((p,c)=>p+c,0)/n,o=Array(n-1).fill(null);o.push(x);let k=2/(n+1);for(let i=n;i<a.length;i++){x=a[i]*k+x*(1-k);o.push(x)}return o};
+  const atr=(a,n=14)=>{let tr=a.map((x,i)=>i?Math.max(x.h-x.l,Math.abs(x.h-a[i-1].c),Math.abs(x.l-a[i-1].c)):x.h-x.l);let out=Array(a.length).fill(null);if(a.length<n+1)return out;let x=tr.slice(1,n+1).reduce((p,c)=>p+c,0)/n;out[n]=x;for(let i=n+1;i<a.length;i++){x=(x*(n-1)+tr[i])/n;out[i]=x}return out};
+  const avg=(a)=>a.reduce((p,c)=>p+c,0)/a.length;
+  const fmtPrice=(x)=>v2fmt(x);
+  function v2calc(sym,D,equity,cost=0){
+    const d=D['1d'],h4=D['4h'],h1=D['1h'],m15=D['15m'];
+    if(d.length<205||h4.length<60||h1.length<60||m15.length<60)throw new Error('تاریخچهٔ کافی برای محاسبه وجود ندارد.');
+    const dc=d.map(x=>x.c),c4=h4.map(x=>x.c),c1=h1.map(x=>x.c),c15=m15.map(x=>x.c);
+    const de50=ema(dc,50),de200=ema(dc,200),e420=ema(c4,20),e450=ema(c4,50),e120=ema(c1,20),e1520=ema(c15,20),a15=atr(m15);
+    const ix=a=>a.length-1,di=ix(d),i4=ix(h4),i1=ix(h1),i15=ix(m15), price=m15[i15].c, volAvg=avg(m15.slice(-21,-1).map(x=>x.v)),volRel=volAvg?m15[i15].v/volAvg:0;
+    const longTrend=dc[di]>de50[di]&&de50[di]>de200[di]&&c4[i4]>e420[i4]&&e420[i4]>e450[i4];
+    const shortTrend=dc[di]<de50[di]&&de50[di]<de200[di]&&c4[i4]<e420[i4]&&e420[i4]<e450[i4];
+    const hi1=Math.max(...h1.slice(-21,-1).map(x=>x.h)),lo1=Math.min(...h1.slice(-21,-1).map(x=>x.l));
+    const recent=m15.slice(-5), prev=m15[i15-1], cur=m15[i15], e20=e1520[i15], av=a15[i15];
+    const breakoutL=cur.c>Math.max(...m15.slice(-21,-1).map(x=>x.h))&&cur.c>cur.o&&volRel>=1.25;
+    const breakoutS=cur.c<Math.min(...m15.slice(-21,-1).map(x=>x.l))&&cur.c<cur.o&&volRel>=1.25;
+    const pullL=recent.slice(0,-1).some(x=>x.l<=e20*1.003)&&cur.c>e20&&cur.c>cur.o&&cur.c>prev.h;
+    const pullS=recent.slice(0,-1).some(x=>x.h>=e20*.997)&&cur.c<e20&&cur.c<cur.o&&cur.c<prev.l;
+    let side=null,setup='',score=0,reason=[];
+    if(longTrend&&(breakoutL||pullL)){side='LONG';setup=breakoutL?'شکست مقاومت':'پولبک';score=45+(volRel>=1.5?15:volRel>=1.25?10:0)+(cur.c>e20?10:0)+(c1[i1]>e120[i1]?15:0)+(h1[i1].c>hi1*.995?5:0);}
+    else if(shortTrend&&(breakoutS||pullS)){side='SHORT';setup=breakoutS?'شکست حمایت':'پولبک';score=45+(volRel>=1.5?15:volRel>=1.25?10:0)+(cur.c<e20?10:0)+(c1[i1]<e120[i1]?15:0)+(h1[i1].c<lo1*1.005?5:0);}
+    else {reason.push('هم‌جهتی روند روزانه و ۴ساعته به‌همراه تریگر ۱۵دقیقه‌ای کامل نیست.');}
+    if(side&&score<70){reason.push('امتیاز کیفیت کمتر از حداقل ۷۰ است.');side=null;}
+    if(side){
+      // Structural stop buffered by ATR; reject implausibly wide or invalid stops.
+      const swingL=Math.min(...m15.slice(-8).map(x=>x.l)),swingH=Math.max(...m15.slice(-8).map(x=>x.h));
+      let stop=side==='LONG'?Math.min(swingL,price-1.2*av)-.1*av:Math.max(swingH,price+1.2*av)+.1*av;
+      const dist=Math.abs(price-stop),pct=dist/price;
+      if(!Number.isFinite(av)||av<=0||pct<0.001||pct>0.025){reason.push('فاصلهٔ حدضرر خارج از محدودهٔ مجاز ۰٫۱٪ تا ۲٫۵٪ است.');side=null;}
+      else {const risk=equity*.005,target=side==='LONG'?price+1.8*dist:price-1.8*dist;
+        // Costs: taker fee + slippage on entry and on the stop exit reduce quantity; the target exit cost reduces the reward.
+        const costStop=(price+stop)*cost,costTgt=(price+target)*cost,lossUnit=dist+costStop,qty=risk/lossUnit,netR=(1.8*dist-costTgt)/lossUnit;
+        if(netR<1.5){reason.push('بعد از کارمزد و لغزش، R خالص ('+netR.toFixed(2)+') کمتر از ۱٫۵ است؛ حدضرر برای این هزینه‌ها بیش‌ازحد نزدیک است.');return {sym,side:null,score,reason,price,volRel,valid:false};}
+        return {sym,side,setup,score,price,stop,target,qty,risk,dist,volRel,atr:av,reason,barTime:cur.t,entryTime:new Date().toISOString(),valid:true,costStop,costUsd:costStop*qty,netR,notional:qty*price};}
+    }
+    return {sym,side:null,score,reason,price,volRel,valid:false};
+  }
+  function v2journal(){
+    const rows=v2load(V2_KEY,[]),tb=document.getElementById('v2-journal');
+    tb.innerHTML=rows.length?rows.slice().reverse().map(x=>`<tr><td>${new Date(x.time).toLocaleString('fa-IR')}</td><td>${x.sym}</td><td>${x.side} / ${x.setup}</td><td class="num">${fmtPrice(x.price)}</td><td class="num">${fmtPrice(x.stop)}</td><td class="num">${fmtPrice(x.target)}</td><td class="num">${fmtPrice(x.qty)}</td><td>${x.status}</td></tr>`).join(''):'<tr><td colspan="8">هنوز موردی ثبت نشده است.</td></tr>';
+    const used=v2load(V2_TRADE_KEY,null),today=v2day();
+    document.getElementById('v2-quota').textContent=used===today?'مصرف شده':'آزاد';
+    document.getElementById('v2-quota-note').textContent=used===today?'یک معامله برای امروز ثبت شده است.':'هنوز معامله‌ای برای امروز ثبت نشده است.';
+  }
+  function v2render(sym,sig,err){
+    const el=document.getElementById('v2-'+sym); if(err){el.innerHTML=`<h2>${sym}USDT Perpetual</h2><div class="sub"></div><div class="bad">دریافت داده ناموفق: ${String(err).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div>`;return;}
+    const used=v2load(V2_TRADE_KEY,null)===v2day(),can=sig.valid&&!used;
+    const side=sig.side||'NO TRADE',cl=sig.side==='LONG'?'ok':sig.side==='SHORT'?'bad':'warn';
+    let html=`<div class="bar"><h2>${sym}USDT Perpetual</h2><span class="pill ${cl}">${side}</span></div>`;
+    html+=`<div class="kv num ${cl}">${side==='NO TRADE'?'بدون معامله':sig.setup+' · '+sig.score+'/100'}</div>`;
+    html+=`<div class="sub">قیمت آخرین کندل بسته‌شدهٔ ۱۵دقیقه‌ای: <b class="num">${fmtPrice(sig.price)}</b> · نسبت حجم به میانگین: <b class="num">${sig.volRel?v2fmt(sig.volRel)+'×':'—'}</b></div>`;
+    if(sig.valid){html+=`<div class="grid" style="margin-top:10px"><div><div class="kl">ورود مبنا</div><b class="num">${fmtPrice(sig.price)}</b></div><div><div class="kl">حدضرر</div><b class="num bad">${fmtPrice(sig.stop)}</b></div><div><div class="kl">هدف ۱٫۸R</div><b class="num ok">${fmtPrice(sig.target)}</b></div><div><div class="kl">ریسک دلاری (با هزینه)</div><b class="num">${fmtPrice(sig.risk)} USDT</b></div><div><div class="kl">مقدار پایه</div><b class="num">${fmtPrice(sig.qty)} ${sym}</b></div><div><div class="kl">فاصلهٔ حدضرر</div><b class="num">${(sig.dist/sig.price*100).toFixed(2)}٪</b></div><div><div class="kl">هزینه‌ی رفت‌وبرگشت تا حدضرر</div><b class="num">${fmtPrice(sig.costUsd)} USDT</b></div><div><div class="kl">R خالص تا هدف</div><b class="num ok">${sig.netR.toFixed(2)}</b></div><div><div class="kl">ارزش پوزیشن</div><b class="num">${fmtPrice(sig.notional)} USDT</b></div></div>`;
+      html+=`<div class="sub" style="margin-top:8px">تأیید دستی لازم است. ورود مبنا قیمت بسته‌شدن کندل است؛ در صورت اختلاف قیمت واقعی، اندازهٔ پوزیشن را دوباره محاسبه کن.</div>`;
+      html+=`<button data-v2-confirm="${sym}" ${can?'':'disabled'} style="margin-top:10px">${used?'سهمیهٔ امروز مصرف شده':'ثبت دستی معاملهٔ انجام‌شده'}</button>`;
+    } else html+=`<div class="sub" style="margin-top:10px">${(sig.reason||['شرایط ورود کامل نیست.']).join(' ')}</div>`;
+    html+=`<div class="sub" style="margin-top:8px">زمان کندل سیگنال: ${sig.barTime?new Date(sig.barTime).toLocaleString('fa-IR'):'—'} · دادهٔ فیوچرز عمومی Binance</div>`;
+    el.innerHTML=html;
+  }
+  async function v2refresh(){
+    if(v2busy)return;v2busy=true;try{const eq=Math.max(0,Number(document.getElementById('v2-equity').value)||0);v2save('dash.v2.equity',eq);const fee=Math.max(0,Number(document.getElementById('v2-fee').value)||0),slip=Math.max(0,Number(document.getElementById('v2-slip').value)||0);v2save('dash.v2.fee',fee);v2save('dash.v2.slip',slip);const cost=(fee+slip)/100;
+    for(const sym of ['BTC','ETH']){const sub=document.getElementById('v2-'+sym)?.querySelector('.sub');if(sub)sub.textContent='در حال دریافت کندل‌های فیوچرز…';}
+    await Promise.all(['BTC','ETH'].map(async sym=>{try{const entries=await Promise.all(['1d','4h','1h','15m'].map(async tf=>[tf,await v2kl(sym,tf,tf==='1d'?260:240)]));const D=Object.fromEntries(entries);const sig=v2calc(sym,D,eq,cost);v2signals[sym]=sig;v2render(sym,sig,null);}catch(e){v2signals[sym]=null;v2render(sym,null,e.message||String(e));}}));
+    {const nf=v2load('dash.v2.notified',{});for(const x of ['BTC','ETH']){const g=v2signals[x];if(g&&g.valid&&nf[x]!==g.barTime){nf[x]=g.barTime;v2save('dash.v2.notified',nf);window.dashAlert&&window.dashAlert(`سیگنال V2: ${x} ${g.side} / ${g.setup} · امتیاز ${g.score} · ورود ${fmtPrice(g.price)} · حدضرر ${fmtPrice(g.stop)} · هدف ${fmtPrice(g.target)} · R خالص ${g.netR.toFixed(2)}`,'signal');}}}
+    // If both markets trigger on the same day, only the higher-scoring setup is eligible.
+    const candidates=['BTC','ETH'].map(x=>v2signals[x]).filter(x=>x&&x.valid).sort((a,b)=>b.score-a.score);
+    if(candidates.length>1){const lower=candidates[1],btn=document.querySelector(`[data-v2-confirm="${lower.sym}"]`);if(btn){btn.disabled=true;btn.textContent='سیگنال ضعیف‌تر؛ اولویت با '+candidates[0].sym;}}
+    }finally{v2busy=false;try{v2journal();}catch(e){}}
+  }
+  document.getElementById('v2-equity').value=v2load('dash.v2.equity',1000);
+  document.getElementById('v2-fee').value=v2load('dash.v2.fee',0.05);document.getElementById('v2-slip').value=v2load('dash.v2.slip',0.02);
+  document.getElementById('v2-fee').addEventListener('change',v2refresh);document.getElementById('v2-slip').addEventListener('change',v2refresh);
+  document.getElementById('v2-equity').addEventListener('change',v2refresh);
+  document.getElementById('v2-clear').addEventListener('click',()=>{if(confirm('دفتر ثبت سیگنال‌ها پاک شود؟')){v2save(V2_KEY,[]);v2journal();}});
+  document.getElementById('trade-v2').addEventListener('click',e=>{const b=e.target.closest('[data-v2-confirm]');if(!b)return;const sym=b.dataset.v2Confirm,sig=v2signals[sym];if(!sig||!sig.valid)return;if(v2load(V2_TRADE_KEY,null)===v2day()){alert('سهمیهٔ یک معامله در روز قبلاً مصرف شده است.');v2journal();return;}if(!confirm(`معاملهٔ ${sym} ${sig.side} را واقعاً اجرا کرده‌ای؟ این ثبت فقط در دفتر محلی مرورگر ذخیره می‌شود و سفارشی به Binance ارسال نمی‌کند.`))return;const rows=v2load(V2_KEY,[]);rows.push({...sig,time:new Date().toISOString(),status:'اجرا توسط کاربر تأیید شد'});v2save(V2_KEY,rows);v2save(V2_TRADE_KEY,v2day());v2journal();v2refresh();});
+  v2journal();v2refresh();setInterval(v2refresh,60*1000);
+})();
+
+</script>
+</body>
+</html>
