@@ -254,16 +254,16 @@ input.cx{width:110px;direction:ltr}
 <script>
 /* ===== MANUAL: values with no free API — edit these and save the file ===== */
 const MANUAL = {
-  asOf: '2026-12-18',      // ETF flow date (CoinMarketCap; Dec 19-20 are a weekend with no US ETF flows). LTH-SOPR is the Nov 30 value (Axel Adler, stale); realized price is the Dec 15 value and LTH cost basis the Dec 4 value (CryptoQuant).
-  etfFlowM: 12.6,          // US spot BTC ETF daily net flow, $M, Dec 18 (3-session -358.4M, 5-session -902.4M)
-  lthSopr: 0.86,           // Long-term holder SOPR, Nov 30 (stale; no newer comparable value found)
-  realizedPrice: 50794,    // Realized price, $ (CryptoQuant, Dec 15; Glassnode-based estimates were 51,310-52,216 on Dec 10-14)
-  lthCostBasis: 47600,     // Long-term holder realized price, $ (CryptoQuant, Dec 4; stale)
+  asOf: '2026-12-21',      // ETF flow date (CoinMarketCap; Dec 19-20 are a weekend with no US ETF flows). LTH-SOPR is the Nov 30 value (Axel Adler, stale); realized price is the Dec 15 value and LTH cost basis the Dec 4 value (CryptoQuant).
+  etfFlowM: -97.2,          // US spot BTC ETF daily net flow, $M, Dec 18 (3-session -358.4M, 5-session -902.4M)
+  lthSopr: 0.58,           // Long-term holder SOPR, Nov 30 (stale; no newer comparable value found)
+  realizedPrice: 49860,    // Realized price, $ (CryptoQuant, Dec 15; Glassnode-based estimates were 51,310-52,216 on Dec 10-14)
+  lthCostBasis: 46563,     // Long-term holder realized price, $ (CryptoQuant, Dec 4; stale)
   // Date of each manual value (YYYY-MM-DD). When you update a number, update its date too: weight in the heat model fades as it ages.
-  dates: { etfFlowM: '2026-12-18', lthSopr: '2026-11-30', realizedPrice: '2026-12-15', lthCostBasis: '2026-12-04' },
+  dates: { etfFlowM: '2026-12-21', lthSopr: '2026-12-17', realizedPrice: '2026-12-17', lthCostBasis: '2026-12-17' },
   extraLevels: [           // static levels shown on chart/table
-    { name: 'قیمت تحقق‌یافته', price: 50794, kind: 'resistance' },
-    { name: 'هزینه‌ی دارنده‌های بلندمدت', price: 47600, kind: 'resistance' },
+    { name: 'قیمت تحقق‌یافته', price: 49860, kind: 'resistance' },
+    { name: 'هزینه‌ی دارنده‌های بلندمدت', price: 46563, kind: 'resistance' },
     { name: 'عدد رُند', price: 50000, kind: 'resistance' }
   ]
 };
